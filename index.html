@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Day Souza · portfólio UGC</title>
-<meta name="description" content="Day Souza, UGC creator de casa e decoração, comida, tech e pet. Vídeos com estratégia, roteiro e edição prontos pra anúncio.">
+<meta name="description" content="Day Souza, UGC creator de autocuidado, apps, comida, casa & decoração e pet. Vídeos com estratégia, roteiro e edição prontos pra anúncio.">
 
 <!-- PRÉVIA DO LINK NO WHATSAPP: se o endereço do site mudar, troque nos 2 lugares abaixo -->
 <meta property="og:title" content="Day Souza">
@@ -255,6 +255,10 @@ footer .logo{color:var(--creme2)}
 footer span{font-size:13px;letter-spacing:.06em}
 footer .rodape-cargo{font-weight:700;letter-spacing:.12em}
 footer .copy{color:#cfc7b6}
+footer .redes{display:flex;gap:10px}
+footer .redes a{width:40px;height:40px;border-radius:50%;border:2px solid var(--creme2);color:var(--creme2);display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s,border-color .2s}
+footer .redes a:hover{background:var(--amarelo);border-color:var(--amarelo);color:var(--preto)}
+footer .redes svg{width:18px;height:18px}
 
 /* SERVIÇOS */
 .servicos{padding:84px 0;border-top:2px solid var(--preto);position:relative;overflow:hidden}
@@ -589,6 +593,8 @@ var ICO={
   email:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>',
   arroba:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>',
   seta:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>',
+  insta:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+  tiktok:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.9 3.7 4.1 3.9v3.2c-1.5.1-2.9-.4-4.1-1.2v6.4c0 3.6-2.8 5.9-5.9 5.9-3.4 0-6-2.8-5.6-6.3.3-2.8 2.7-5 5.7-4.9v3.3c-1.3-.3-2.6.6-2.7 2-.1 1.3.9 2.4 2.3 2.4 1.3 0 2.3-1 2.3-2.4V3z"/></svg>',
   balao:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>',
   zap:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300.100-.200 0-.300 0-.500l-.800-1.800c-.200-.500-.400-.400-.600-.400h-.500c-.200 0-.500.100-.700.300-.900.900-1 2.100-.300 3.300a11 11 0 0 0 4.300 4.200c2 .900 2.600.900 3.400.700.500-.100 1.500-.600 1.700-1.200.200-.600.200-1.100.100-1.200z"/></svg>',
   difs:[
@@ -925,8 +931,6 @@ function montarContato(){
    +'<p class="contato-sub">'+t('contatoSub')+'</p>'
    +'<div class="acoes contato-btns">'
    +(zapLink.tipo==='whatsapp'?'<a class="btn b-preto" href="'+esc(zapLink.href)+'" target="_blank" rel="noopener">'+ICO.zap+'WhatsApp</a>':'')
-   +(mail?'<a class="btn b-contorno" href="'+esc(mail)+'">'+ICO.email+t('emailBtn')+'</a>':'')
-   +(insta?'<a class="btn b-contorno btn-insta" href="'+esc(insta)+'" target="_blank" rel="noopener">'+ICO.arroba+esc(arroba)+'</a>':'')
    +'</div></div>'
    +'<div>'+form+'</div>';
 
@@ -945,7 +949,10 @@ function montarContato(){
       });
   });
 
-  $('rodape').innerHTML='<span class="logo">'+esc(D.nome)+'<i>✸</i></span><span class="rodape-cargo">'+t('rodape')+'</span><span class="copy">© '+esc(D.anoCopyright||'2026')+' '+esc(D.nome)+'</span>';
+  var redes=(insta?'<a href="'+esc(insta)+'" target="_blank" rel="noopener" aria-label="Instagram '+esc(arroba)+'">'+ICO.insta+'</a>':'')
+    +(D.tiktok?'<a href="'+esc(D.tiktok)+'" target="_blank" rel="noopener" aria-label="TikTok">'+ICO.tiktok+'</a>':'');
+  $('rodape').innerHTML='<span class="logo">'+esc(D.nome)+'<i>✸</i></span><span class="rodape-cargo">'+t('rodape')+'</span>'
+    +(redes?'<span class="redes">'+redes+'</span>':'')+'<span class="copy">© '+esc(D.anoCopyright||'2026')+' '+esc(D.nome)+'</span>';
   $('topo').setAttribute('aria-label',t('voltarTopo')); $('topo').title=t('voltarTopo');
   var z=$('zap'); z.href=c.href; z.innerHTML=c.tipo==='whatsapp'?ICO.zap:ICO.balao; z.setAttribute('aria-label',c.rotulo);
 }
@@ -1118,6 +1125,8 @@ const DADOS = {
   nome: "Day Souza",
   // Seu @ do Instagram
   instagram: "@eusouadayane",
+  // TikTok (aparece como ícone no rodapé)
+  tiktok: "https://www.tiktok.com/@dayzinhaeu",
   // WhatsApp só com números, com DDD. Se deixar vazio, os botões viram e-mail
   whatsapp: "11933665478",
   // E-mail de contato (usado quando não tem WhatsApp)
@@ -1133,7 +1142,7 @@ const DADOS = {
   // ID do site no Umami (métricas). Vazio = sem métricas
   umami: "",
   // Seus nichos numa linha só, pra capa
-  nichosResumo: "comida, casa, autocuidado, tech e pet",
+  nichosResumo: "autocuidado, apps, comida, casa & decoração e pet",
   // Frase curta do que você faz pela marca
   frase: "Eu sou da Comunicação! Gosto de gente e amo fazer conexões e gerar identificação! Amo transmitir essa energia em todos os meus trabalhos.",
   // Mostrar os 3 números na capa e na faixa preta? false = escondidos. Quando preencher os números abaixo, troque pra true
@@ -1191,19 +1200,13 @@ const DADOS = {
   // Seus 3 MELHORES vídeos (o primeiro é o mais forte e fica maior).
   // formato: ADS, review, unboxing, tutorial ou nativo. capa: imagem opcional. res: resultado real (ex.: "116 vendas"), ou vazio
   destaques: [
-    { titulo: "Candura", nicho: "casa e decoração", formato: "rotina", video: "https://youtube.com/shorts/MvnRJLudHD8", capa: "", res: "" },
+    { titulo: "Candura", nicho: "casa & decoração", formato: "rotina", video: "https://youtube.com/shorts/MvnRJLudHD8", capa: "", res: "" },
     { titulo: "Predlecta é vida!", nicho: "comida", formato: "rotina", video: "https://youtube.com/shorts/R-jYJA3XVPk", capa: "", capaYt: "oar1", res: "" },
-    { titulo: "A vida com Claude", nicho: "apps", formato: "rotina", video: "https://youtube.com/shorts/d2RdE5KRenw", capa: "", res: "" }
+    { titulo: "Cátia Damasceno - Aperta & Solta", nicho: "autocuidado", formato: "review", video: "https://youtube.com/shorts/sNRRgrWYwC8", capa: "", res: "" }
   ],
   // Uma aba por nicho, nesta ordem. Em "video" pode ser um arquivo .mp4 (em midia/nichos/NOME-DA-PASTA/)
   // ou um link do YouTube (shorts). Aparecem só os vídeos que estiverem aqui: pra pôr mais, copie uma linha e troque.
   nichos: [
-    { nome: "comida", videos: [
-      { titulo: "Predlecta", formato: "", video: "https://youtube.com/shorts/R-jYJA3XVPk", capa: "", capaYt: "oar1" }
-    ]},
-    { nome: "casa e decoração", videos: [
-      { titulo: "Candura, sua casa em dia!", formato: "", video: "https://youtube.com/shorts/MvnRJLudHD8", capa: "" }
-    ]},
     { nome: "autocuidado", videos: [
       { titulo: "Boticário", formato: "", video: "https://youtube.com/shorts/1zkP9cvSf5Q", capa: "" },
       { titulo: "Cátia Damasceno - Aperta & Solta", formato: "", video: "https://youtube.com/shorts/sNRRgrWYwC8", capa: "" },
@@ -1213,6 +1216,12 @@ const DADOS = {
       { titulo: "Claude", formato: "", video: "https://youtube.com/shorts/d2RdE5KRenw", capa: "" },
       { titulo: "Tudo sobre a Talk N Talk!", formato: "", video: "https://youtube.com/shorts/ibidy08xEZQ", capa: "" },
       { titulo: "Talk n Talk", formato: "", video: "https://youtube.com/shorts/8wl2RUxxqhs", capa: "", capaYt: "oar3" }
+    ]},
+    { nome: "comida", videos: [
+      { titulo: "Predlecta", formato: "", video: "https://youtube.com/shorts/R-jYJA3XVPk", capa: "", capaYt: "oar1" }
+    ]},
+    { nome: "casa & decoração", videos: [
+      { titulo: "Candura, sua casa em dia!", formato: "", video: "https://youtube.com/shorts/MvnRJLudHD8", capa: "" }
     ]},
     { nome: "pet", videos: [
       { titulo: "Petlove", formato: "", video: "https://youtube.com/shorts/N00NxyJJ9oM", capa: "" }
@@ -1297,7 +1306,7 @@ const DADOS = {
    Se mudar um texto em português, mude aqui também.
    ===================================================================== */
 const DADOS_EN = {
-  nichosResumo: "food, home, self-care, tech and pet brands",
+  nichosResumo: "self-care, apps, food, home & decor and pet brands",
   frase: "I'm a communicator at heart! I love people, building real connections and creating content people see themselves in. I bring that energy to every project I take on.",
   provas: [
     { texto: "videos created" },
@@ -1337,13 +1346,13 @@ const DADOS_EN = {
   destaques: [
     { titulo: "Candura", nicho: "home & decor", formato: "routine" },
     { titulo: "Predlecta is life!", nicho: "food", formato: "routine" },
-    { titulo: "Life with Claude", nicho: "apps", formato: "routine" }
+    { titulo: "Cátia Damasceno - Aperta & Solta", nicho: "self-care", formato: "review" }
   ],
   nichos: [
-    { nome: "food", videos: [ { titulo: "Predlecta" } ] },
-    { nome: "home & decor", videos: [ { titulo: "Candura: your home, sorted!" } ] },
     { nome: "self-care", videos: [ { titulo: "Boticário" }, { titulo: "Cátia Damasceno - Aperta & Solta" }, { titulo: "Phytoervas" } ] },
     { nome: "apps", videos: [ { titulo: "Claude" }, { titulo: "All about Talk N Talk!" }, { titulo: "Talk n Talk" } ] },
+    { nome: "food", videos: [ { titulo: "Predlecta" } ] },
+    { nome: "home & decor", videos: [ { titulo: "Candura: your home, sorted!" } ] },
     { nome: "pets", videos: [ { titulo: "Petlove" } ] }
   ],
   servicos: {
