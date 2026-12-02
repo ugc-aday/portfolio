@@ -177,7 +177,7 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,3.6vw,44px);lin
 .destaques h2{margin:10px 0 6px}
 .onda{width:150px;height:18px;margin:10px 0 22px}
 .destaques p{color:var(--cinza);margin-bottom:22px}
-.dest-lista{display:grid;grid-template-columns:1.28fr 1fr 1fr;gap:22px;align-items:end}
+.dest-lista{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
 .card .moldura{padding:10px;border-radius:8px}
 .card:nth-child(3n+1) .moldura{background:var(--vermelho)}
 .card:nth-child(3n+2) .moldura{background:var(--preto)}
@@ -1202,7 +1202,7 @@ const DADOS = {
   destaques: [
     { titulo: "Candura", nicho: "casa & decoração", formato: "rotina", video: "https://youtube.com/shorts/MvnRJLudHD8", capa: "", res: "" },
     { titulo: "Predlecta é vida!", nicho: "comida", formato: "rotina", video: "https://youtube.com/shorts/R-jYJA3XVPk", capa: "", capaYt: "oar1", res: "" },
-    { titulo: "Cátia Damasceno - Aperta & Solta", nicho: "autocuidado", formato: "review", video: "https://youtube.com/shorts/sNRRgrWYwC8", capa: "", res: "" }
+    { titulo: "Boticário", nicho: "autocuidado", formato: "review", video: "https://youtube.com/shorts/1zkP9cvSf5Q", capa: "", res: "" }
   ],
   // Uma aba por nicho, nesta ordem. Em "video" pode ser um arquivo .mp4 (em midia/nichos/NOME-DA-PASTA/)
   // ou um link do YouTube (shorts). Aparecem só os vídeos que estiverem aqui: pra pôr mais, copie uma linha e troque.
@@ -1346,7 +1346,7 @@ const DADOS_EN = {
   destaques: [
     { titulo: "Candura", nicho: "home & decor", formato: "routine" },
     { titulo: "Predlecta is life!", nicho: "food", formato: "routine" },
-    { titulo: "Cátia Damasceno - Aperta & Solta", nicho: "self-care", formato: "review" }
+    { titulo: "Boticário", nicho: "self-care", formato: "review" }
   ],
   nichos: [
     { nome: "self-care", videos: [ { titulo: "Boticário" }, { titulo: "Cátia Damasceno - Aperta & Solta" }, { titulo: "Phytoervas" } ] },
