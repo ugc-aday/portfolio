@@ -229,14 +229,21 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,3.6vw,44px);lin
 .faixa-amarela h2{margin-bottom:26px;max-width:520px}
 .faixa-amarela h2 .risca{position:relative;display:inline-block;white-space:nowrap}
 .faixa-amarela h2 .risca svg{position:absolute;left:-2%;bottom:-.2em;width:104%;height:.3em;overflow:visible}
-.explosao{width:150px;margin-top:34px}
-.form{background:var(--creme2);border:2px solid var(--preto);border-radius:16px;padding:24px;box-shadow:6px 6px 0 var(--preto)}
-.form h3{font-family:var(--serif);font-weight:700;font-size:22px;margin-bottom:14px}
-.form label{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
-.form input{display:block;width:100%;margin-top:4px;font:inherit;font-size:15px;font-weight:400;letter-spacing:0;text-transform:none;padding:10px 0;border:0;border-bottom:2px solid var(--preto);background:transparent;color:var(--preto);border-radius:0}
-.form input:focus{outline:0;border-color:var(--vermelho)}
+.contato-avatar{width:88px;height:88px;border-radius:50%;border:3px solid var(--preto);object-fit:cover;margin-bottom:22px;background:var(--creme2)}
+.contato-sub{font-size:16px;max-width:440px;margin:-6px 0 26px}
+.contato-btns .btn svg{width:18px;height:18px;flex:none}
+.contato-btns .b-contorno:hover{background:var(--creme2)}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.form{background:var(--creme2);border:2px solid var(--preto);border-radius:20px;padding:28px;box-shadow:6px 6px 0 var(--preto)}
+.form label{display:block;margin-bottom:12px}
+.form-linha{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form input,.form textarea{display:block;width:100%;font:inherit;font-size:15px;padding:14px 16px;border:2px solid var(--preto);border-radius:12px;background:#fff;color:var(--preto);transition:border-color .15s,box-shadow .15s}
+.form textarea{min-height:130px;resize:vertical;line-height:1.5}
+.form input::placeholder,.form textarea::placeholder{color:#8a8377}
+.form input:focus,.form textarea:focus{outline:0;border-color:var(--vermelho);box-shadow:0 0 0 3px rgba(176,74,87,.18)}
 .form .gotcha{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.form .btn{margin-top:8px}
+.form .btn{margin-top:4px}
+.form .btn svg{width:16px;height:16px}
 .form .erro{margin-top:14px;font-size:14px}
 .form .erro .btn{margin-top:10px}
 .recebi{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.2}
@@ -411,7 +418,9 @@ footer .copy{color:#cfc7b6}
   .falam h2{padding-right:70px}
   .duvidas{margin-bottom:48px}
   .faixa-amarela{padding:52px 0}
-  .explosao{width:110px}
+  .form-linha{grid-template-columns:1fr;gap:0}
+  .form{padding:20px}
+  .contato-btns .btn{width:100%;justify-content:center}
   footer .wrap{padding-right:76px}
 }
 @media (max-width:374px){
@@ -492,8 +501,9 @@ var TEXTOS={
     queroEsse:'Quero esse →', fotoGaleria:'Foto {n} da galeria', dicaGaleria:'Foto quadrada, em alta',
     contatoRotulo:'Contato', duvidasTitulo:'Antes de fechar, as dúvidas rápidas', semResposta:'Escreva sua resposta em DADOS.duvidas',
     ctaTitulo:'Bora fazer um vídeo que ', ctaRisca:'vende?',
-    formTitulo:'Pede seu orçamento', fNome:'Seu nome', fEmpresa:'Empresa', fProduto:'Produto', fPrazo:'Pra quando você precisa?', fZap:'Seu WhatsApp',
-    enviar:'Enviar pedido →', enviando:'Enviando...', recebi:'Recebi! Te chamo em breve.', erroEnvio:'Não consegui enviar agora. Me chama direto:',
+    contatoSub:'Me conta sobre a sua marca e o vídeo que você imagina. Eu te respondo por e-mail ou pelo WhatsApp.',
+    fNome:'Seu nome', fEmail:'seu@email.com', fEmpresa:'Marca / empresa', fMsg:'O que você precisa? Formato, prazo, quantidade...', emailBtn:'E-mail',
+    enviar:'Enviar mensagem', enviando:'Enviando...', recebi:'Recebi! Te chamo em breve.', erroEnvio:'Não consegui enviar agora. Me chama direto:',
     zapRotulo:'Chamar no WhatsApp', emailRotulo:'Mandar e-mail',
     zapMsg:'Oi, {nome}! Vi seu portfólio e quero conversar sobre {assunto} pra minha marca.', assuntoPadrao:'vídeos',
     emailAssunto:'Vi seu portfólio: quero conversar sobre {assunto} pra minha marca',
@@ -517,8 +527,9 @@ var TEXTOS={
     queroEsse:'Let\'s do this →', fotoGaleria:'Gallery photo {n}', dicaGaleria:'Square, high-res photo',
     contatoRotulo:'Contact', duvidasTitulo:'Quick answers before we start', semResposta:'Write your answer in DADOS_EN.duvidas',
     ctaTitulo:'Ready for a video that ', ctaRisca:'sells?',
-    formTitulo:'Request a quote', fNome:'Your name', fEmpresa:'Company', fProduto:'Product', fPrazo:'When do you need it?', fZap:'Your WhatsApp',
-    enviar:'Send request →', enviando:'Sending...', recebi:'Got it! I\'ll get back to you soon.', erroEnvio:'Something went wrong. Message me directly:',
+    contatoSub:'Tell me about your brand and the video you have in mind. I\'ll get back to you by email or WhatsApp.',
+    fNome:'Your name', fEmail:'you@email.com', fEmpresa:'Brand / company', fMsg:'What do you need? Format, deadline, quantity...', emailBtn:'Email',
+    enviar:'Send message', enviando:'Sending...', recebi:'Got it! I\'ll get back to you soon.', erroEnvio:'Something went wrong. Message me directly:',
     zapRotulo:'Message me on WhatsApp', emailRotulo:'Send me an email',
     zapMsg:'Hi, {nome}! I saw your portfolio and I\'d love to talk about {assunto} for my brand.', assuntoPadrao:'videos',
     emailAssunto:'Saw your portfolio: let\'s talk about {assunto} for my brand',
@@ -553,6 +564,9 @@ function aplicarIdioma(l){
 var ICO={
   foto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>',
   video:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg>',
+  email:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>',
+  arroba:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>',
+  seta:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>',
   balao:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>',
   zap:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300.100-.200 0-.300 0-.500l-.800-1.800c-.200-.500-.400-.400-.600-.400h-.500c-.200 0-.500.100-.700.300-.900.900-1 2.100-.300 3.300a11 11 0 0 0 4.300 4.200c2 .900 2.600.900 3.400.700.500-.100 1.500-.600 1.700-1.200.200-.600.200-1.100.100-1.200z"/></svg>',
   difs:[
@@ -868,17 +882,30 @@ function montarContato(){
 
   var form='';
   if(D.formspree){
-    var campos=[['nome',t('fNome'),'text','name'],['empresa',t('fEmpresa'),'text','organization'],['produto',t('fProduto'),'text','off'],['prazo',t('fPrazo'),'text','off'],['whatsapp',t('fZap'),'tel','tel']];
-    form='<form class="form" id="form"><h3>'+t('formTitulo')+'</h3>'
-      +campos.map(function(f){return '<label>'+f[1]+'<input name="'+f[0]+'" type="'+f[2]+'" autocomplete="'+f[3]+'" required></label>';}).join('')
+    form='<form class="form" id="form" novalidate>'
+      +'<div class="form-linha">'
+      +'<label><span class="sr">'+t('fNome')+'</span><input name="nome" type="text" autocomplete="name" placeholder="'+esc(t('fNome'))+'" required></label>'
+      +'<label><span class="sr">'+t('fEmail')+'</span><input name="email" type="email" autocomplete="email" placeholder="'+esc(t('fEmail'))+'" required></label>'
+      +'</div>'
+      +'<label><span class="sr">'+t('fEmpresa')+'</span><input name="empresa" type="text" autocomplete="organization" placeholder="'+esc(t('fEmpresa'))+'"></label>'
+      +'<label><span class="sr">'+t('fMsg')+'</span><textarea name="mensagem" rows="4" placeholder="'+esc(t('fMsg'))+'" required></textarea></label>'
       +'<input class="gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">'
-      +'<button class="btn b-preto" type="submit">'+t('enviar')+'</button><div class="erro" id="form-erro" hidden></div></form>';
+      +'<input type="hidden" name="_subject" value="Novo lead do portfólio UGC">'
+      +'<input type="hidden" name="idioma" value="'+(LANG==='en'?'EN':'PT')+'">'
+      +'<button class="btn b-preto" type="submit">'+t('enviar')+' '+ICO.seta+'</button><div class="erro" id="form-erro" hidden></div></form>';
   }
+  var zapLink=linkContato(), mail=D.email?'mailto:'+D.email+'?subject='+encodeURIComponent(t('emailAssunto',{assunto:t('assuntoPadrao')})):'';
+  var arroba=String(D.instagram||'').trim(); if(arroba&&arroba[0]!=='@') arroba='@'+arroba;
   $('contato-conteudo').innerHTML=
-   '<div><h2>'+t('ctaTitulo')+'<span class="risca">'+t('ctaRisca')+'<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9C40 2 70 12 105 6s60-3 93 2" fill="none" stroke="#151515" stroke-width="4" stroke-linecap="round"/></svg></span></h2>'
-   +'<div class="acoes"><a class="btn b-preto" href="'+esc(c.href)+'" target="_blank" rel="noopener">'+c.rotulo+' →</a>'
-   +(insta?'<a class="btn b-contorno" href="'+esc(insta)+'" target="_blank" rel="noopener">Instagram →</a>':'')+'</div>'
-   +'<svg class="explosao" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 6l14 52 40-36-18 50 56-8-46 32 48 28-56 2 26 50-46-32-10 54-16-52-40 38 18-52-56 10 46-34L12 82l56-2-24-50 44 30z" fill="#B04A57" stroke="#151515" stroke-width="4" stroke-linejoin="round"/></svg></div>'
+   '<div class="contato-esq">'
+   +(D.fotoAvatar?'<img class="contato-avatar" src="'+caminho(D.fotoAvatar)+'" alt="'+esc(D.nome)+'" width="88" height="88">':'')
+   +'<h2>'+t('ctaTitulo')+'<span class="risca">'+t('ctaRisca')+'<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9C40 2 70 12 105 6s60-3 93 2" fill="none" stroke="#151515" stroke-width="4" stroke-linecap="round"/></svg></span></h2>'
+   +'<p class="contato-sub">'+t('contatoSub')+'</p>'
+   +'<div class="acoes contato-btns">'
+   +(zapLink.tipo==='whatsapp'?'<a class="btn b-preto" href="'+esc(zapLink.href)+'" target="_blank" rel="noopener">'+ICO.zap+'WhatsApp</a>':'')
+   +(mail?'<a class="btn b-contorno" href="'+esc(mail)+'">'+ICO.email+t('emailBtn')+'</a>':'')
+   +(insta?'<a class="btn b-contorno" href="'+esc(insta)+'" target="_blank" rel="noopener">'+ICO.arroba+esc(arroba)+'</a>':'')
+   +'</div></div>'
    +'<div>'+form+'</div>';
 
   var f=$('form');
@@ -1006,7 +1033,7 @@ const DADOS = {
   // Link do portfólio publicado. Se mudar, troque também lá no topo do arquivo (og:url e og:image)
   site: "https://ugc-aday.github.io/portfolio/",
   // Endereço do seu formulário no Formspree (ex.: "https://formspree.io/f/abcdwxyz"). Vazio = sem formulário
-  formspree: "",
+  formspree: "https://formspree.io/f/mrpqnlbp",
   // ID do site no Umami (métricas). Vazio = sem métricas
   umami: "",
   // Seus nichos numa linha só, pra capa
@@ -1023,6 +1050,8 @@ const DADOS = {
   ],
   // Foto da capa e foto do Sobre mim (ficam na pasta midia)
   fotoCapa: "midia/capa.jpg?v=2",
+  // Foto redonda pequena da seção de contato
+  fotoAvatar: "midia/avatar.jpg",
   fotoSobre: "midia/sobre.jpg",
   // Texto do Sobre mim, em primeira pessoa. Cada item entre aspas é um parágrafo. Ex.: ["Parágrafo 1", "Parágrafo 2"]
   sobreTexto: [
