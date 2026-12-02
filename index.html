@@ -19,9 +19,9 @@
 
 <style>
 :root{
-  /* paleta original (tag cores-originais no git): --amarelo era #F2B416 */
-  /* --amarelo agora é o rosé da roupa da capa; o nome da variável ficou igual pra não mexer no resto */
-  --creme:#F6EEDC; --creme2:#FBF6EA; --amarelo:#D27C79; --vermelho:#E5482A; --preto:#151515; --cinza:#5D574C;
+  /* paleta original (branch cores-originais no GitHub): --amarelo era #F2B416 e --vermelho era #E5482A */
+  /* --amarelo agora é o rosé da roupa da capa e --vermelho é um rosa framboesa; os nomes das variáveis ficaram iguais pra não mexer no resto */
+  --creme:#F6EEDC; --creme2:#FBF6EA; --amarelo:#D27C79; --vermelho:#B04A57; --preto:#151515; --cinza:#5D574C;
   --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
   --serif:"Fraunces",Georgia,serif;
   --mao:"Caveat","Segoe Script",cursive;
@@ -292,6 +292,10 @@ footer .copy{color:#cfc7b6}
 /* BOTÃO FIXO DE WHATSAPP */
 .zap{position:fixed;right:16px;bottom:16px;z-index:60;width:50px;height:50px;border-radius:50%;background:var(--preto);color:var(--amarelo);border:2px solid var(--amarelo);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(21,21,21,.3)}
 .zap svg{width:26px;height:26px}
+.topo{position:fixed;right:19px;bottom:78px;z-index:60;width:44px;height:44px;border-radius:50%;background:var(--creme2);color:var(--preto);border:2px solid var(--preto);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(21,21,21,.22);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s}
+.topo.visivel{opacity:1;visibility:visible;transform:none}
+.topo:hover{background:var(--amarelo)}
+.topo svg{width:20px;height:20px}
 
 /* PLAYER GRANDE */
 .player{position:fixed;inset:0;z-index:100;background:rgba(21,21,21,.92);display:none;align-items:center;justify-content:center;padding:20px}
@@ -446,6 +450,7 @@ footer .copy{color:#cfc7b6}
   </section>
 </main>
 <footer><div class="wrap" id="rodape"></div></footer>
+<button class="topo" id="topo" type="button" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <a class="zap" id="zap" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"></a>
 <div class="player" id="player" role="dialog" aria-modal="true" aria-label="Player de vídeo">
   <button type="button" id="player-x" aria-label="Fechar">✕</button>
@@ -472,7 +477,7 @@ var TEM_MOUSE=window.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)'
 var TEXTOS={
   pt:{
     menuSobre:'Sobre mim', menuDestaques:'Destaques', menuNichos:'Nichos', menuMarcas:'O que as marcas falam', menuServicos:'Serviços', menuGaleria:'Galeria', menuContato:'Contato',
-    menu:'Menu', fechar:'Fechar', cta:'Bora trabalhar →', idioma:'Idioma',
+    menu:'Menu', fechar:'Fechar', voltarTopo:'Voltar ao topo', cta:'Bora trabalhar →', idioma:'Idioma',
     ugcDe:'UGC creator de ', verVideos:'Ver meus melhores vídeos →', falarComigo:'Falar comigo →',
     fotoDe:'Foto de ', dicaCapa:'Retrato com rosto, luz natural e ambiente real. Sem selfie: a capa mostra o seu nível',
     sobreRotulo:'Sobre mim', sobreTitulo:'Conteúdo com estratégia. Vídeo com ', sobreMao:'alma.',
@@ -497,7 +502,7 @@ var TEXTOS={
   },
   en:{
     menuSobre:'About', menuDestaques:'Featured', menuNichos:'Niches', menuMarcas:'What brands say', menuServicos:'Services', menuGaleria:'Gallery', menuContato:'Contact',
-    menu:'Menu', fechar:'Close', cta:'Work with me →', idioma:'Language',
+    menu:'Menu', fechar:'Close', voltarTopo:'Back to top', cta:'Work with me →', idioma:'Language',
     ugcDe:'UGC creator for ', verVideos:'See my best work →', falarComigo:'Get in touch →',
     fotoDe:'Photo of ', dicaCapa:'A portrait with your face, natural light and a real setting. No selfies: your cover shows your level',
     sobreRotulo:'About me', sobreTitulo:'Strategic content. Videos with ', sobreMao:'soul.',
@@ -565,7 +570,7 @@ function seloGirando(texto,corFundo,corTexto,corMeio,classe){
     +'<path id="'+id+'" d="M100 100m-72 0a72 72 0 1 1 144 0a72 72 0 1 1-144 0" fill="none"/>'
     +'<text font-size="25" fill="'+corTexto+'"><textPath href="#'+id+'" textLength="440" lengthAdjust="spacing">'+esc(texto)+'</textPath></text></g>'
     +'<circle cx="100" cy="100" r="40" fill="'+corMeio+'"/>'
-    +'<text x="100" y="118" text-anchor="middle" font-size="54" fill="#E5482A" style="font-family:Arial,sans-serif;letter-spacing:0">✸</text></svg>';
+    +'<text x="100" y="118" text-anchor="middle" font-size="54" fill="#B04A57" style="font-family:Arial,sans-serif;letter-spacing:0">✸</text></svg>';
 }
 
 /* ---------- links de contato ---------- */
@@ -688,8 +693,8 @@ function montarCapa(){
    '<div class="capa-esq">'
    +'<p class="rotulo">'+t('ugcDe')+esc(D.nichosResumo)+'</p>'
    +'<h1 class="nome">'+palavras+'</h1>'
-   +seloGirando(D.seloCapa||'SUA CREATOR ✸ SUA CREATOR ✸','#E5482A','#FBF6EA','#FBF6EA','selo')
-   +'<svg class="pincelada" viewBox="0 0 340 26" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15C60 4 120 20 180 10s110-4 156 3c-50 6-100 2-160 8S60 24 4 15z" fill="#E5482A"/></svg>'
+   +seloGirando(D.seloCapa||'SUA CREATOR ✸ SUA CREATOR ✸','#B04A57','#FBF6EA','#FBF6EA','selo')
+   +'<svg class="pincelada" viewBox="0 0 340 26" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15C60 4 120 20 180 10s110-4 156 3c-50 6-100 2-160 8S60 24 4 15z" fill="#B04A57"/></svg>'
    +'<p class="frase">'+esc(D.frase)+'</p>'
    +(D.mostrarProvas?'<div class="provas">'+provasHTML()+'</div>':'<div style="height:26px"></div>')
    +'<div class="acoes"><a class="btn b-amarelo" href="#destaques">'+t('verVideos')+'</a><a class="btn b-contorno" href="#contato">'+t('falarComigo')+'</a></div>'
@@ -698,7 +703,7 @@ function montarCapa(){
    +'<svg class="borrao" viewBox="0 0 500 560" preserveAspectRatio="none" aria-hidden="true"><path d="M72 96C150 22 330 10 420 70c70 48 74 150 52 240-20 84 6 150-70 200-84 54-230 44-310-14C18 440 30 350 34 270 38 200 14 150 72 96z" fill="#D27C79"/></svg>'
    +'<div class="pontos" aria-hidden="true"></div>'
    +'<div class="foto lacuna">'+blocoFoto(D.fotoCapa,t('fotoDe')+D.nome,t('dicaCapa'))+'</div>'
-   +'<svg class="olho" viewBox="0 0 120 90" fill="none" stroke="#E5482A" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M8 56C30 28 90 28 112 56 90 82 30 82 8 56z"/><circle cx="60" cy="56" r="13" fill="#E5482A"/><path d="M24 34l-8-14M44 26l-4-16M64 24l2-17M84 28l8-14M100 38l11-11"/></svg>'
+   +'<svg class="olho" viewBox="0 0 120 90" fill="none" stroke="#B04A57" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M8 56C30 28 90 28 112 56 90 82 30 82 8 56z"/><circle cx="60" cy="56" r="13" fill="#B04A57"/><path d="M24 34l-8-14M44 26l-4-16M64 24l2-17M84 28l8-14M100 38l11-11"/></svg>'
    +'<svg class="risco" viewBox="0 0 140 50" aria-hidden="true"><path d="M6 34C40 10 70 44 100 20c12-9 22-10 34-6-10 3-18 8-28 16C76 54 44 22 6 34z" fill="#151515"/></svg>'
    +'</div>';
 }
@@ -760,7 +765,7 @@ function montarDestaques(){
   var lista=(D.destaques||[]).slice(0,3);
   $('destaques-conteudo').innerHTML=
    '<div><p class="rotulo">'+t('destRotulo')+'</p><h2>'+t('destTitulo')+'</h2>'
-   +'<svg class="onda" viewBox="0 0 150 18" aria-hidden="true"><path d="M3 9c12-10 24 10 36 0s24 10 36 0 24 10 36 0 24 10 36 0" fill="none" stroke="#E5482A" stroke-width="4" stroke-linecap="round"/></svg>'
+   +'<svg class="onda" viewBox="0 0 150 18" aria-hidden="true"><path d="M3 9c12-10 24 10 36 0s24 10 36 0 24 10 36 0 24 10 36 0" fill="none" stroke="#B04A57" stroke-width="4" stroke-linecap="round"/></svg>'
    +'<p>'+t('destTexto')+'</p>'
    +'<a class="btn b-amarelo" href="#nichos">'+t('verNicho')+'</a></div>'
    +'<div class="dest-lista">'+lista.map(function(v,i){
@@ -873,7 +878,7 @@ function montarContato(){
    '<div><h2>'+t('ctaTitulo')+'<span class="risca">'+t('ctaRisca')+'<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9C40 2 70 12 105 6s60-3 93 2" fill="none" stroke="#151515" stroke-width="4" stroke-linecap="round"/></svg></span></h2>'
    +'<div class="acoes"><a class="btn b-preto" href="'+esc(c.href)+'" target="_blank" rel="noopener">'+c.rotulo+' →</a>'
    +(insta?'<a class="btn b-contorno" href="'+esc(insta)+'" target="_blank" rel="noopener">Instagram →</a>':'')+'</div>'
-   +'<svg class="explosao" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 6l14 52 40-36-18 50 56-8-46 32 48 28-56 2 26 50-46-32-10 54-16-52-40 38 18-52-56 10 46-34L12 82l56-2-24-50 44 30z" fill="#E5482A" stroke="#151515" stroke-width="4" stroke-linejoin="round"/></svg></div>'
+   +'<svg class="explosao" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 6l14 52 40-36-18 50 56-8-46 32 48 28-56 2 26 50-46-32-10 54-16-52-40 38 18-52-56 10 46-34L12 82l56-2-24-50 44 30z" fill="#B04A57" stroke="#151515" stroke-width="4" stroke-linejoin="round"/></svg></div>'
    +'<div>'+form+'</div>';
 
   var f=$('form');
@@ -892,6 +897,7 @@ function montarContato(){
   });
 
   $('rodape').innerHTML='<span class="logo">'+esc(D.nome)+'<i>✸</i></span><span class="rodape-cargo">'+t('rodape')+'</span><span class="copy">© '+esc(D.anoCopyright||'2026')+' '+esc(D.nome)+'</span>';
+  $('topo').setAttribute('aria-label',t('voltarTopo')); $('topo').title=t('voltarTopo');
   var z=$('zap'); z.href=c.href; z.innerHTML=c.tipo==='whatsapp'?ICO.zap:ICO.balao; z.setAttribute('aria-label',c.rotulo);
 }
 
@@ -920,6 +926,14 @@ function abrirNichoDoLink(){
     }
   }
 }
+
+/* botão de voltar ao topo: aparece depois de rolar um pouco */
+(function(){
+  var b=document.getElementById('topo'); if(!b) return;
+  function ver(){ b.classList.toggle('visivel', window.scrollY>600); }
+  window.addEventListener('scroll',ver,{passive:true}); ver();
+  b.addEventListener('click',function(){ window.scrollTo({top:0,behavior:SEM_ANIMACAO?'auto':'smooth'}); });
+})();
 
 /* SANFONAS (só no celular): dúvidas, formatos e processo abrem ao tocar */
 var CELULAR=window.matchMedia?matchMedia('(max-width:520px)'):{matches:false};
