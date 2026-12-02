@@ -303,6 +303,25 @@ footer .copy{color:#cfc7b6}
 .topo{position:fixed;right:19px;bottom:78px;z-index:60;width:44px;height:44px;border-radius:50%;background:var(--creme2);color:var(--preto);border:2px solid var(--preto);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(21,21,21,.22);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s}
 .topo.visivel{opacity:1;visibility:visible;transform:none}
 .topo:hover{background:var(--amarelo)}
+/* barra de leitura no topo */
+.progresso{position:fixed;top:0;left:0;right:0;height:4px;z-index:80;background:var(--vermelho);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+/* aviso rápido (ex.: e-mail copiado) */
+.aviso{position:fixed;left:50%;bottom:24px;z-index:90;transform:translate(-50%,20px);background:var(--preto);color:var(--creme2);padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(21,21,21,.25);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s;max-width:calc(100vw - 32px);text-align:center}
+.aviso.visivel{opacity:1;visibility:visible;transform:translate(-50%,0)}
+/* cabeçalho some ao descer e volta ao subir */
+.menu{transition:transform .3s ease}
+.menu.escondido{transform:translateY(-100%)}
+/* item do menu da seção atual */
+.links a.ativo{border-color:var(--vermelho)}
+/* foco visível pra quem navega pelo teclado */
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--vermelho);outline-offset:3px}
+/* entrada suave dos blocos ao rolar */
+.js-rev .rev{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js-rev .rev.vis{opacity:1;transform:none}
+/* faixa de marcas para quando o mouse passa */
+.rolo:hover .rolo-trilho{animation-play-state:paused}
+/* foto da capa acompanha o mouse */
+.arte .foto{transition:transform .4s ease}
 .topo svg{width:20px;height:20px}
 
 /* PLAYER GRANDE */
@@ -460,6 +479,8 @@ footer .copy{color:#cfc7b6}
   </section>
 </main>
 <footer><div class="wrap" id="rodape"></div></footer>
+<div class="progresso" id="progresso" aria-hidden="true"></div>
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 <button class="topo" id="topo" type="button" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <a class="zap" id="zap" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"></a>
 <div class="player" id="player" role="dialog" aria-modal="true" aria-label="Player de vídeo">
@@ -501,8 +522,8 @@ var TEXTOS={
     falamTitulo:'O que as marcas falam', falamVazio:'cole aqui a frase ou o print real da marca', jaAtendi:'Marcas que já atendi',
     queroEsse:'Quero esse →', fotoGaleria:'Foto {n} da galeria', dicaGaleria:'Foto quadrada, em alta',
     contatoRotulo:'Contato', duvidasTitulo:'Antes de fechar, as dúvidas rápidas', semResposta:'Escreva sua resposta em DADOS.duvidas',
-    ctaTitulo:'Bora fazer um vídeo que ', ctaRisca:'vende?',
-    contatoSub:'Me conta sobre a sua marca e o vídeo que você imagina. Eu te respondo por e-mail ou pelo WhatsApp.',
+    ctaTitulo:'Bora fazer conteúdo que conecta e ', ctaRisca:'performa?',
+    contatoSub:'Me conta sobre a sua marca e do que você precisa! Eu te respondo em até 48h.', emailCopiado:'E-mail copiado ✸ ugc.aday@gmail.com',
     fNome:'Seu nome', fEmail:'seu@email.com', fEmpresa:'Marca / empresa', fMsg:'O que você precisa? Formato, prazo, quantidade...', emailBtn:'E-mail',
     enviar:'Enviar mensagem', enviando:'Enviando...', recebi:'Recebi! Te chamo em breve.', erroEnvio:'Não consegui enviar agora. Me chama direto:',
     zapRotulo:'Chamar no WhatsApp', emailRotulo:'Mandar e-mail',
@@ -527,8 +548,8 @@ var TEXTOS={
     falamTitulo:'What brands say', falamVazio:'paste the brand\'s real quote or screenshot here', jaAtendi:'Brands I\'ve worked with',
     queroEsse:'Let\'s do this →', fotoGaleria:'Gallery photo {n}', dicaGaleria:'Square, high-res photo',
     contatoRotulo:'Contact', duvidasTitulo:'Quick answers before we start', semResposta:'Write your answer in DADOS_EN.duvidas',
-    ctaTitulo:'Ready for a video that ', ctaRisca:'sells?',
-    contatoSub:'Tell me about your brand and the video you have in mind. I\'ll get back to you by email or WhatsApp.',
+    ctaTitulo:'Let\'s make content that connects and ', ctaRisca:'performs?',
+    contatoSub:'Tell me about your brand and what you need! I\'ll get back to you within 48 hours.', emailCopiado:'Email copied ✸ ugc.aday@gmail.com',
     fNome:'Your name', fEmail:'you@email.com', fEmpresa:'Brand / company', fMsg:'What do you need? Format, deadline, quantity...', emailBtn:'Email',
     enviar:'Send message', enviando:'Sending...', recebi:'Got it! I\'ll get back to you soon.', erroEnvio:'Something went wrong. Message me directly:',
     zapRotulo:'Message me on WhatsApp', emailRotulo:'Send me an email',
@@ -955,6 +976,80 @@ function abrirNichoDoLink(){
   }
 }
 
+/* ---------- EXPERIÊNCIA DE NAVEGAÇÃO ---------- */
+/* aviso rápido na parte de baixo da tela */
+var avisoTimer;
+function avisar(msg){ var a=document.getElementById('aviso'); if(!a) return; a.textContent=msg; a.classList.add('visivel'); clearTimeout(avisoTimer); avisoTimer=setTimeout(function(){a.classList.remove('visivel');},2600); }
+
+/* barra de progresso + cabeçalho que some ao descer + menu marcando a seção atual */
+(function(){
+  var barra=document.getElementById('progresso'), menu=document.querySelector('.menu'), ultimo=window.scrollY, pendente=false;
+  function atualizar(){
+    pendente=false;
+    var y=window.scrollY, total=document.documentElement.scrollHeight-window.innerHeight;
+    if(barra) barra.style.transform='scaleX('+(total>0?Math.min(1,y/total):0)+')';
+    if(menu){
+      var aberto=document.querySelector('.links.aberto');
+      if(y>240&&y>ultimo+6&&!aberto) menu.classList.add('escondido');
+      else if(y<ultimo-6||y<=240) menu.classList.remove('escondido');
+    }
+    ultimo=y;
+  }
+  window.addEventListener('scroll',function(){ if(!pendente){pendente=true; requestAnimationFrame(atualizar);} },{passive:true});
+  window.addEventListener('resize',atualizar); atualizar();
+  /* ao clicar num link do menu o cabeçalho volta a aparecer depois de chegar */
+  document.addEventListener('focusin',function(e){ if(menu&&menu.contains(e.target)) menu.classList.remove('escondido'); });
+})();
+
+function marcarSecaoAtual(){
+  if(!('IntersectionObserver' in window)) return;
+  var links=[].slice.call(document.querySelectorAll('#links a[href^="#"]'));
+  if(window._obsMenu) window._obsMenu.disconnect();
+  window._obsMenu=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ links.forEach(function(a){ a.classList.toggle('ativo', a.getAttribute('href')==='#'+e.target.id); }); } });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  links.forEach(function(a){ var sec=document.querySelector(a.getAttribute('href')); if(sec) window._obsMenu.observe(sec); });
+}
+
+/* blocos entram suavemente quando aparecem na tela */
+function animarEntradas(){
+  if(SEM_ANIMACAO||!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js-rev');
+  var alvos=document.querySelectorAll('main h2, .servicos-intro, .dest-lista .card, .nicho-grade .vid, .foto-g, .palavras, .formato, .uso, .dif, .etapa, .duvida, .form, .contato-esq, .sobre-arte, .sobre-txt p, .elogio, .serv-sub, .usos');
+  if(window._obsRev) window._obsRev.disconnect();
+  window._obsRev=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('vis'); window._obsRev.unobserve(e.target); } });
+  },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  var irmaos=new Map();
+  alvos.forEach(function(el){
+    if(el.closest('.capa')) return;
+    if(el.closest('.dest-lista')&&window.matchMedia&&matchMedia('(max-width:960px)').matches) return; /* carrossel de lado no celular: sem efeito */
+    el.classList.add('rev');
+    var pai=el.parentNode, n=irmaos.get(pai)||0; irmaos.set(pai,n+1);
+    el.style.transitionDelay=Math.min(n,5)*70+'ms';
+    var r=el.getBoundingClientRect();
+    if(r.top<window.innerHeight*.92&&r.bottom>0) el.classList.add('vis'); else window._obsRev.observe(el);
+  });
+}
+
+/* foto da capa inclina de leve seguindo o mouse (só no computador) */
+(function(){
+  if(SEM_ANIMACAO||!TEM_MOUSE) return;
+  document.addEventListener('mousemove',function(e){
+    var foto=document.querySelector('.arte .foto'); if(!foto) return;
+    var r=foto.getBoundingClientRect(); if(r.bottom<0) return;
+    var x=(e.clientX-(r.left+r.width/2))/window.innerWidth, y=(e.clientY-(r.top+r.height/2))/window.innerHeight;
+    foto.style.transform='perspective(900px) rotate(1.6deg) rotateY('+(x*8).toFixed(2)+'deg) rotateX('+(-y*8).toFixed(2)+'deg)';
+  },{passive:true});
+})();
+
+/* botão de e-mail: além de abrir o app, copia o endereço */
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="mailto:"]'); if(!a) return;
+  var end=a.getAttribute('href').slice(7).split('?')[0];
+  if(navigator.clipboard&&end) navigator.clipboard.writeText(end).then(function(){ avisar(t('emailCopiado')); }).catch(function(){});
+});
+
 /* botão de voltar ao topo: aparece depois de rolar um pouco */
 (function(){
   var b=document.getElementById('topo'); if(!b) return;
@@ -987,7 +1082,7 @@ function montarConteudo(){
   $('player-x').setAttribute('aria-label',t('fechar'));
   $('player-yt').setAttribute('title',t('videoYt'));
   montarMenu(); montarCapa(); montarSobre(); montarFilme(); montarRolo(); montarDestaques(); montarNichos(); montarFalam(); montarServicos(); montarGaleria(); montarContato();
-  ajustarSanfonas();
+  ajustarSanfonas(); marcarSecaoAtual(); animarEntradas();
 }
 /* troca de idioma pelo botão PT/EN: guarda a escolha e põe ?lang=en no link */
 function trocarIdioma(l){
