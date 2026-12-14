@@ -102,8 +102,10 @@ body{padding:0;overflow-x:hidden}main{max-width:none}[hidden]{display:none!impor
 <a class="btn" href="https://wa.me/5511933665478?text=Oi%2C%20Day!%20Vimos%20o%20Projeto%20Perfum%20e%20queremos%20conversar." target="_blank" rel="noopener">me contem no WhatsApp</a>
 <small>ou pelo e-mail <a href="mailto:ugc.aday@gmail.com?subject=Projeto%20Perfum">ugc.aday@gmail.com</a></small></section>
 </main><script>
-(function(){var h=location.hash.slice(1);if(h.indexOf('envio=')!==0)return;
-try{var d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h.slice(6).replace(/-/g,'+').replace(/_/g,'/')),function(c){return c.charCodeAt(0)})));
+(function(){var h=location.hash.slice(1),m=h.match(/^(d|envio)=(.+)$/);if(!m)return;
+try{var t=new TextDecoder().decode(Uint8Array.from(atob(m[2].replace(/-/g,'+').replace(/_/g,'/')),function(c){return c.charCodeAt(0)}));
+var d;if(m[1]==='envio'){d=JSON.parse(t)}else{var v=t.split('|');if(v.length!==7)return;
+d=[['Nome completo',v[0]],['CPF',v[1]],['Conteúdo semanal','1 reels, 1 story, 2 fotos'],['Destinatário',v[0]],['Rua',v[2]],['Número',v[3]],['Complemento',v[4]],['Bairro',v[5]],['Cidade','Sorocaba'],['Estado','São Paulo (SP)'],['CEP',v[6]]]}
 var dl=document.getElementById('dados');d.forEach(function(p){var r=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=p[0];b.textContent=p[1];r.append(a,b);dl.append(r)});
 document.getElementById('envio').hidden=false;
 var bt=document.getElementById('copiar');bt.onclick=function(){navigator.clipboard.writeText(d.map(function(p){return p[0]+' - '+p[1]}).join('\n')).then(function(){bt.textContent='dados copiados'})}}catch(e){}})();
