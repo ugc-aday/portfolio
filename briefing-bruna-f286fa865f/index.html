@@ -450,14 +450,14 @@ async function post(fd){
 
 function pendingImages(){
  const list=[];
- Object.entries(state).forEach(([id,s])=>{ s.imgs.forEach((im,k)=>{ if(!im.sent)list.push({name:`pergunta-${nm(id)}-imagem-${k+1}.jpg`,blob:im.blob,im}); }); });
+ Object.entries(state).forEach(([id,s])=>{ s.imgs.forEach((im,k)=>{ if(!im.sent)list.push({name:`pergunta-${nm(id)}-imagem-${k+1}.jpg`,q:parseInt(nm(id),10),blob:im.blob,im}); }); });
  return list;
 }
 const toB64=blob=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(",")[1]);fr.onerror=rej;fr.readAsDataURL(blob);});
 async function sendImage(f){
  const ac=new AbortController();const to=setTimeout(()=>ac.abort(),60000);
  try{
-  const body=JSON.stringify({token:DRIVE_TOKEN,name:f.name,mime:f.blob.type||"image/jpeg",data:await toB64(f.blob)});
+  const body=JSON.stringify({token:DRIVE_TOKEN,q:f.q,name:f.name,mime:f.blob.type||"image/jpeg",data:await toB64(f.blob)});
   const r=await fetch(DRIVE_URL,{method:"POST",body,signal:ac.signal});clearTimeout(to);
   const j=await r.json().catch(()=>({}));
   return j.ok?{ok:true}:{ok:false,msg:j.error||"erro"};
