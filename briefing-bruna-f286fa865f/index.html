@@ -8,7 +8,7 @@
 <title>Briefing · Dra. Bruna Rossi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Big+Shoulders+Display:wght@900&family=Caveat:wght@700&family=Cormorant+Garamond:wght@300;500&family=DM+Sans:wght@400;500&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Caveat:wght@700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--creme:#F6EEDC;--creme2:#FBF6EA;--rose:#D27C79;--vinho:#B04A57;--preto:#151515;--cinza:#5D574C}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -22,9 +22,9 @@ body{background:var(--creme);color:var(--preto);font:16px/1.55 Inter,system-ui,s
 .top small{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .hero{padding:48px 0 20px;text-align:center}
 .par{display:flex;align-items:center;justify-content:center;gap:22px;margin-bottom:26px}
-.par .c{width:128px;height:128px;border-radius:50%;border:3px solid var(--preto);object-fit:cover;background:#fff;display:grid;place-items:center}
+.par .c{width:128px;height:128px;border-radius:50%;border:3px solid var(--preto);object-fit:cover;background:#fff}
 .par .eu{object-position:50% 25%;box-shadow:-8px 8px 0 var(--rose)}
-.par .br{box-shadow:8px 8px 0 var(--vinho);font:900 68px "Big Shoulders Display",Impact,sans-serif;color:var(--vinho);background:var(--creme2)}
+.par .br{object-position:50% 20%;box-shadow:8px 8px 0 var(--vinho)}
 .par b{font:700 44px Caveat,cursive;color:var(--vinho)}
 .rot{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--vinho)}
 .hero h1{font:900 clamp(56px,13vw,116px)/.9 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;margin:12px 0 16px}
@@ -57,6 +57,7 @@ textarea:focus-visible,button:focus-visible,input:focus-visible+span,.file:focus
 .btn.alt{background:transparent;color:inherit;border:2px solid currentColor}
 .btn.rose{background:var(--rose);color:var(--preto)}
 .btn.on{background:var(--vinho);color:#fff}
+.btn.sm{padding:8px 16px;min-height:40px;font-size:12px}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
 .timer{font:900 28px "Big Shoulders Display",Impact,sans-serif;min-width:60px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#fff;margin-right:8px;animation:p 1s infinite}
@@ -64,32 +65,46 @@ textarea:focus-visible,button:focus-visible,input:focus-visible+span,.file:focus
 audio{width:100%;margin-top:12px}
 .hint{font-size:13px;color:var(--cinza);margin-top:8px}
 .err{color:var(--vinho);font-weight:700;font-size:14px;margin-top:8px}
-.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
-.sw label,.opt label{cursor:pointer;display:block}
-.sw input,.opt input{position:absolute;opacity:0;width:1px;height:1px}
-.sw span{display:block;border:2px solid var(--preto);border-radius:14px;overflow:hidden;background:#fff;text-align:center;font-size:12px;font-weight:600}
-.sw span i{display:block;height:54px;border-bottom:2px solid var(--preto)}
-.sw span em{display:block;padding:5px 2px;font-style:normal}
-.sw input:checked+span{box-shadow:4px 4px 0 var(--vinho);transform:translate(-2px,-2px)}
+/* cores, menores e em duas linhas */
+.sw{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.sw label{cursor:pointer;display:block}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw span{display:block;border:2px solid var(--preto);border-radius:10px;overflow:hidden;background:#fff;text-align:center}
+.sw span i{display:block;height:32px}
+.sw span em{display:none;font:600 10px/1.2 Inter;font-style:normal;padding:3px 1px}
+@media(min-width:640px){.sw span em{display:block}}
+.sw input:checked+span{box-shadow:3px 3px 0 var(--vinho);transform:translate(-1px,-1px)}
 .sw input:disabled+span{opacity:.35;cursor:not-allowed}
-.pal{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}
-.pal button{display:flex;align-items:center;gap:10px;background:#fff;border:2px dashed var(--cinza);border-radius:14px;padding:8px 12px;font:600 13px Inter;cursor:pointer;min-height:44px;color:var(--preto)}
-.pal b{display:flex}.pal b i{width:22px;height:22px;border-radius:50%;border:2px solid var(--preto);margin-left:-6px}.pal b i:first-child{margin-left:0}
-.other{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px}
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.pal button{display:flex;align-items:center;gap:8px;background:#fff;border:2px dashed var(--cinza);border-radius:12px;padding:6px 10px;font:600 12px Inter;cursor:pointer;min-height:40px;color:var(--preto)}
+.pal b{display:flex}.pal b i{width:18px;height:18px;border-radius:50%;border:2px solid var(--preto);margin-left:-5px}.pal b i:first-child{margin-left:0}
+.other{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:14px}
 .other input[type=color]{width:46px;height:36px;border:2px solid var(--preto);border-radius:10px;background:#fff;padding:2px;cursor:pointer}
 .chosen{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;min-height:30px}
 .chosen span{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--preto);border-radius:99px;padding:4px 12px 4px 6px;font-size:13px;font-weight:600;background:#fff}
 .chosen span i{width:20px;height:20px;border-radius:50%;border:2px solid var(--preto)}
 .cnt{font-size:13px;font-weight:700;color:var(--vinho);margin-top:8px}
+/* combinações de fontes */
+.pairs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:640px){.pairs{grid-template-columns:repeat(3,1fr)}}
+.pairs label{display:block;cursor:pointer}
+.pairs input,.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.pairs span{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;height:68px;padding:6px;border:1.5px solid rgba(21,21,21,.22);border-radius:10px;background:#fff}
+.pairs .h{font-size:15px;line-height:1.1}
+.pairs .s{font-size:12px;line-height:1.1;color:#3b3731}
+.pairs input:checked+span{border-color:var(--vinho);box-shadow:3px 3px 0 var(--vinho)}
+.pairs input:disabled+span{opacity:.4;cursor:not-allowed}
+.pairs small{display:block;font:600 9px Inter;color:var(--cinza);letter-spacing:.04em}
+/* estilos e fotos */
 .opt{display:grid;gap:10px}
 @media(min-width:640px){.opt.two{grid-template-columns:1fr 1fr}}
-.opt span{display:block;border:2px solid var(--preto);border-radius:14px;padding:12px 14px;background:#fff;height:100%}
+.opt label{cursor:pointer;display:block}
+.opt>label>span{display:block;border:2px solid var(--preto);border-radius:14px;padding:12px 14px;background:#fff;height:100%}
 .opt span b{display:block;font-size:15px;margin-bottom:2px}.opt span small{display:block;color:var(--cinza);font-size:13px;line-height:1.4}
-.opt .spec{display:block;font-size:30px;line-height:1.1;margin:2px 0 6px;color:var(--preto)}
 .opt input:checked+span{box-shadow:4px 4px 0 var(--vinho);border-color:var(--vinho);transform:translate(-2px,-2px)}
 .opt input:disabled+span{opacity:.4;cursor:not-allowed}
-.f1{font-family:"DM Sans",sans-serif;font-weight:500}.f2{font-family:"Playfair Display",serif;font-weight:700}
-.f3{font-family:"Cormorant Garamond",serif;font-weight:300;letter-spacing:.02em}.f4{font-family:"Archivo Black",sans-serif}.f5{font-family:Caveat,cursive;font-weight:700}
+.tiles{display:flex;gap:8px;margin-top:10px}
+.tile{width:74px;height:92px;border-radius:10px;border:1px solid rgba(21,21,21,.18);position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1}
 .att{margin-top:6px}
 .file{display:inline-flex;align-items:center;gap:8px;border:2px dashed var(--cinza);border-radius:14px;padding:10px 16px;font-weight:600;font-size:14px;cursor:pointer;background:#fff;min-height:48px}
 .file input{position:absolute;opacity:0;width:1px;height:1px}
@@ -104,8 +119,9 @@ audio{width:100%;margin-top:12px}
 .status{margin:20px auto 0;max-width:520px;text-align:left;font-size:14px;font-weight:600}
 .status li{list-style:none;padding:4px 0}
 .ok{color:#1d5c2f}.bad{color:var(--vinho)}
+.fim .btn.alt{color:var(--preto)}
 footer{text-align:center;padding:22px 0 40px;font-size:12px;color:var(--cinza)}
-@media(max-width:560px){.par .c{width:104px;height:104px}.par .br{font-size:56px}.par b{font-size:36px}}
+@media(max-width:560px){.par .c{width:104px;height:104px}.par b{font-size:36px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -114,13 +130,13 @@ footer{text-align:center;padding:22px 0 40px;font-size:12px;color:var(--cinza)}
 
 <main>
 <section class="hero"><div class="w">
-  <div class="par"><img class="c eu" src="../midia/avatar.jpg" alt=""><b>+</b><div class="c br" aria-hidden="true">B</div></div>
+  <div class="par"><img class="c eu" src="../midia/avatar.jpg" alt=""><b>+</b><img class="c br" src="../midia/bruna.jpg" alt=""></div>
   <p class="rot">Para a Dra. Bruna Rossi</p>
   <h1>Vamos <span>começar</span></h1>
   <p class="txt">Quanto mais você contar, melhor eu consigo desenhar um perfil com a sua cara. Não existe resposta certa. Em cada pergunta você pode <b>digitar</b> ou <b>gravar um áudio</b> e ainda anexar até 7 imagens como exemplo.</p>
   <div class="how">
     <div><strong>1</strong>Responda no seu tempo. O que você digitar e escolher fica salvo neste aparelho.</div>
-    <div><strong>2</strong>Use Digitar ou Gravar, e anexe imagens quando ajudar.</div>
+    <div><strong>2</strong>Use Digitar ou Gravar. O áudio pode ser bem solto, eu transcrevo depois.</div>
     <div><strong>3</strong>No fim, toque em enviar. As respostas chegam direto para a Day.</div>
   </div>
   <div class="progress" role="status" aria-live="polite"><div class="bar"><i id="fill"></i></div><div class="pinfo"><span id="ptxt">0 respondidas</span><span>Uns 20 a 30 minutos</span></div></div>
@@ -134,6 +150,7 @@ footer{text-align:center;padding:22px 0 40px;font-size:12px;color:var(--cinza)}
   <div class="actions">
     <button class="btn" id="send" type="button">Enviar para a Day</button>
     <button class="btn alt" id="copy" type="button">Copiar respostas em texto</button>
+    <button class="btn alt" id="share" type="button" hidden>Enviar anexos pelo WhatsApp</button>
   </div>
   <ul class="status" id="status" aria-live="polite"></ul>
 </section>
@@ -141,23 +158,59 @@ footer{text-align:center;padding:22px 0 40px;font-size:12px;color:var(--cinza)}
 <footer>Esta página é privada e só abre com o link que a Day enviou.</footer>
 
 <script>
-const ENDPOINT = "https://formsubmit.co/ajax/dayanes.souzaa@gmail.com";
-const STORE = "briefing-bruna-v2";
-const MAX_IMG = 7, MAX_COLORS = 3, MAX_FONTS = 2, MAX_BATCH = 7.5*1024*1024, MAX_REC = 300;
+const ENDPOINT = "https://formspree.io/f/xoewlpkp";
+const STORE = "briefing-bruna-v3";
+const MAX_IMG = 7, MAX_COLORS = 3, MAX_FONTS = 2, MAX_FILES = 10, MAX_BATCH = 8*1024*1024, MAX_REC = 300;
 
 const COLORS = [["Off-white","#F4EFE6"],["Nude","#E3CDB4"],["Bege areia","#CDB594"],["Marrom café","#6B4A3A"],["Terracota","#B5654A"],["Rosé","#D9A5A0"],["Vinho","#7C2D3C"],["Verde sálvia","#A3B18A"],["Verde oliva","#6B7A4B"],["Azul petróleo","#2F5D62"],["Azul bebê","#BFD6E6"],["Lilás","#C9B6D9"],["Dourado","#C9A24B"],["Grafite","#3A3A3A"],["Preto","#151515"],["Branco","#FFFFFF"]];
 const PALETTES = [["Clean nude",["#F4EFE6","#E3CDB4","#6B4A3A"]],["Natural sálvia",["#F4EFE6","#A3B18A","#3A3A3A"]],["Elegante vinho",["#F4EFE6","#D9A5A0","#7C2D3C"]],["Fresca petróleo",["#FFFFFF","#BFD6E6","#2F5D62"]]];
-const FONTS = [
- ["f1","Limpa e moderna","Letras sem serifa, redondas e leves. Passam clareza e modernidade."],
- ["f2","Serifada clássica","Letras com pezinhos e traço elegante. Passam tradição e sofisticação."],
- ["f3","Fina e delicada","Traço bem fino e espaçado. Passa leveza e luxo discreto."],
- ["f4","Grossa e marcante","Letras fortes e pesadas. Passam impacto e personalidade."],
- ["f5","Manuscrita","Parece escrita à mão. Passa proximidade e calor, ótima para pequenos destaques."]];
+
+// [fonte do título, texto do título, css do título, fonte de apoio, texto de apoio, css de apoio, nome da combinação, letra parecida?]
+const U="text-transform:uppercase;letter-spacing:.14em;";
+const PAIRS = [
+ ["Montserrat","MONTSERRAT","font-weight:600;"+U,"Open Sans","Open Sans","","Montserrat + Open Sans"],
+ ["Poppins","Poppins","font-weight:600;","Lora","Lora","","Poppins + Lora"],
+ ["Playfair Display","Playfair Display","","Oswald","OSWALD","letter-spacing:.1em;font-size:11px;","Playfair Display + Oswald"],
+ ["Bodoni Moda","BODONI FLF","font-weight:500;","Raleway","RALEWAY","letter-spacing:.14em;font-size:11px;","Bodoni FLF + Raleway",1],
+ ["Alata","ALATA","letter-spacing:.2em;","Cardo","Cardo","","Alata + Cardo"],
+ ["Gloock","Black Mango","","Montserrat","Garet Book","font-size:11px;","Black Mango + Garet Book",1],
+ ["Vollkorn","Volkhorn Semibold","font-weight:600;","Poppins","POPPINS","letter-spacing:.1em;font-size:11px;","Volkhorn Semibold + Poppins"],
+ ["Josefin Sans","JOSEFIN SANS","font-weight:600;"+U,"Source Sans 3","Source Sans Pro","","Josefin Sans + Source Sans Pro"],
+ ["Oswald","OSWALD","letter-spacing:.06em;","EB Garamond","EB Garamond","","Oswald + EB Garamond"],
+ ["Italiana","Tan Mon Cherie","font-size:17px;","Open Sans","OPEN SANS","letter-spacing:.1em;font-size:10px;","Tan Mon Cherie + Open Sans",1],
+ ["Merriweather","Merriweather","font-weight:700;","Raleway","Raleway","","Merriweather + Raleway"],
+ ["Libre Baskerville","Libre Baskerville","font-weight:700;font-size:14px;","Montserrat","Montserrat Classic","font-weight:600;font-size:11px;","Libre Baskerville + Montserrat Classic"],
+ ["Cormorant Garamond","Cormorant Garamond","font-weight:500;font-size:17px;","Montserrat","Montserrat","font-size:11px;","Cormorant Garamond + Montserrat"],
+ ["Playfair Display","Playfair Display","font-weight:700;","Lato","Lato","","Playfair Display + Lato"],
+ ["DM Serif Display","DM Serif Display","","DM Sans","DM Sans","","DM Serif Display + DM Sans"],
+ ["Abril Fatface","Abril Fatface","","Poppins","Poppins","","Abril Fatface + Poppins"],
+ ["Libre Baskerville","Libre Baskerville","font-size:14px;","Raleway","Raleway","","Libre Baskerville + Raleway"],
+ ["Montserrat","Montserrat","font-weight:700;","EB Garamond","EB Garamond","","Montserrat + EB Garamond"],
+ ["Zilla Slab","Zilla Slab","font-weight:600;","Lato","Lato","","Zilla Slab + Lato"],
+ ["Quattrocento","Quattrocento","font-weight:700;","Pinyon Script","Pinyon Script","font-size:15px;","Quattrocento + Pinyon Script"],
+ ["Raleway","RALEWAY","font-weight:600;"+U,"Yellowtail","Yellowtail","font-size:15px;","Raleway + Yellowtail"],
+ ["Marcellus","Marcellus","font-size:16px;","Open Sans","Open Sans","","Marcellus + Open Sans"],
+ ["Josefin Sans","Josefin Sans","font-weight:300;font-size:17px;","Lora","Lora","","Josefin Sans + Lora"],
+ ["Lora","Lora","font-weight:600;","Nunito Sans","Nunito Sans","","Lora + Nunito Sans"]
+];
+const FONT_URL="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans&family=Poppins:wght@400;600&family=Lora:wght@400;600&family=Playfair+Display:wght@400;700&family=Oswald&family=Bodoni+Moda:wght@500&family=Raleway:wght@400;600&family=Alata&family=Cardo&family=Gloock&family=Vollkorn:wght@600&family=Josefin+Sans:wght@300;600&family=Source+Sans+3&family=EB+Garamond&family=Italiana&family=Merriweather:wght@700&family=Libre+Baskerville:wght@400;700&family=Lato&family=DM+Serif+Display&family=DM+Sans&family=Abril+Fatface&family=Zilla+Slab:wght@600&family=Quattrocento:wght@700&family=Pinyon+Script&family=Yellowtail&family=Marcellus&family=Nunito+Sans&family=Cormorant+Garamond:wght@500&display=swap";
+let fontsLoaded=false;
+function loadFonts(){ if(fontsLoaded)return; fontsLoaded=true; const l=document.createElement("link"); l.rel="stylesheet"; l.href=FONT_URL; document.head.appendChild(l); }
+
+const ST="font-family:Fraunces,serif;", IN="font-family:Inter,sans-serif;", CA="font-family:Caveat,cursive;", BS="font-family:'Big Shoulders Display',sans-serif;font-weight:900;";
 const STYLES = [
- ["Minimalista e com muito respiro","Fundo claro, poucos elementos, bastante espaço vazio."],
- ["Editorial e elegante","Visual de revista, com contraste, serifas e fotos bem compostas."],
- ["Acolhedor e natural","Tons terrosos, luz natural e cara de dia a dia real."],
- ["Colorido e alegre","Cores vivas, energia e mais movimento."]];
+ ["Minimalista e com muito respiro","Fundo claro, poucos elementos e bastante espaço vazio.",[
+  `<div class="tile" style="background:#F6F1E7"><div style="${ST}font-weight:500;font-size:12px;color:#3a3731">pele leve</div><div style="width:18px;height:1px;background:#3a3731;margin-top:10px"></div></div>`,
+  `<div class="tile" style="background:#fff"><div style="width:24px;height:24px;border-radius:50%;background:#E3CDB4"></div><div style="width:34px;height:2px;background:#d8d2c6;margin-top:12px"></div><div style="width:24px;height:2px;background:#d8d2c6;margin-top:5px"></div></div>`]],
+ ["Editorial e elegante","Visual de revista, com contraste, serifas e fotos bem compostas.",[
+  `<div class="tile" style="background:#7C2D3C;align-items:flex-start;justify-content:flex-end;padding:9px"><div style="${IN}font-size:5px;letter-spacing:.2em;color:#E3CDB4;margin-bottom:6px">Nº 01</div><div style="${ST}font-weight:700;font-size:14px;line-height:1.05;color:#F6EEDC;text-align:left">Pele com ciência</div></div>`,
+  `<div class="tile" style="background:#F4EFE6;padding:8px"><div style="${ST}font-weight:700;font-size:24px;color:#151515">PELE</div><div style="width:100%;height:1px;background:#151515;margin:6px 0 5px"></div><div style="display:flex;gap:4px;width:100%"><div style="flex:1;height:26px;background:repeating-linear-gradient(#bdb5a6 0 1px,transparent 1px 4px)"></div><div style="flex:1;height:26px;background:repeating-linear-gradient(#bdb5a6 0 1px,transparent 1px 4px)"></div></div></div>`]],
+ ["Acolhedor e natural","Tons terrosos, luz natural e cara de dia a dia real.",[
+  `<div class="tile" style="background:#E3CDB4;justify-content:flex-end;padding-bottom:9px"><div style="width:44px;height:50px;border-radius:22px 22px 0 0;background:#B5654A;margin-bottom:8px"></div><div style="${CA}font-size:15px;color:#4a3328">bom dia, pele</div></div>`,
+  `<div class="tile" style="background:#A3B18A"><div style="width:38px;height:38px;border-radius:50%;background:#F4EFE6"></div><div style="${CA}font-size:17px;color:#2f3a22;margin-top:10px">minha rotina</div></div>`]],
+ ["Colorido e alegre","Cores vivas, energia e mais movimento.",[
+  `<div class="tile" style="background:#D27C79"><div style="${BS}font-size:34px;color:#FBF6EA">SKIN</div><div style="position:absolute;right:6px;top:6px;width:22px;height:22px;border-radius:50%;background:#F2C14E"></div></div>`,
+  `<div class="tile" style="background:#C9B6D9"><div style="position:absolute;left:0;bottom:0;width:100%;height:36%;background:#BFD6E6"></div><div style="${BS}font-size:36px;color:#151515;position:relative">OI!</div></div>`]]];
 const PHOTOS = [
  ["Luminosas e naturais","Luz de janela, ambiente real, sem muita produção."],
  ["De estúdio, bem produzidas","Fundo neutro, iluminação cuidada, visual de campanha."],
@@ -175,28 +228,24 @@ const BLOCKS = [
   {q:"Onde você pretende atender e quando isso deve começar?"}]},
  {t:"Para",em:"quem você fala",s:"A pessoa que vai se sentir cuidada pelo seu perfil.",q:[
   {q:"Quem é o paciente que você sonha em atender?"},
-  {q:"Quais dúvidas de pele as pessoas mais trazem para você hoje?"},
-  {q:"Que mitos sobre pele e beleza você gostaria de desfazer?"}]},
+  {q:"Hoje em dia, quais as dúvidas de pacientes você mais escuta na vida?"}]},
  {t:"A sua",em:"marca",s:"Aqui a gente define a cara do seu perfil. Os exemplos são só para ajudar, ninguém precisa entender de design.",q:[
   {q:"Escolha três palavras que descrevem como você quer ser vista."},
   {q:"O que a pessoa deve sentir quando entra no seu perfil?"},
   {q:"Quais cores combinam com você?",ex:"Escolha até 3 cores. Pode começar por uma das paletas prontas e trocar o que quiser. Se nenhuma servir, anexe uma imagem com as cores que você ama.",type:"colors"},
-  {q:"Que tipo de letra combina mais com você?",ex:"Escolha até 2. Cada exemplo mostra a letra de verdade. Esse tipo de letra aparece nos títulos dos posts e capas.",type:"fonts"},
-  {q:"Qual destes estilos está mais perto do que você imagina para o seu perfil?",ex:"Escolha 1.",type:"style"},
+  {q:"Que combinação de letras combina mais com você?",ex:"Escolha até 2. Em cada quadrinho, a primeira linha é a letra do título e a segunda é a letra de apoio. Esses pares são inspirados nas combinações que o Canva sugere. Os marcados como parecidos aparecem com uma letra bem próxima da original.",type:"fonts"},
+  {q:"Qual destes estilos está mais perto do que você imagina para o seu perfil?",ex:"Escolha 1. Os quadrinhos são exemplos ilustrativos de como cada estilo costuma aparecer em posts.",type:"style"},
   {q:"Como você gosta de ver fotos de pele, beleza e rotina?",ex:"Escolha até 2.",type:"photo"},
   {q:"Anexe prints de perfis, posts, marcas, roupas ou lugares que traduzem o seu gosto.",ex:"Pode ser qualquer coisa que você olha e pensa que é isso. Anexe até 7 imagens e, se quiser, conte o que você gostou em cada uma."}]},
  {t:"Os seus",em:"limites",s:"Tudo que você não quer abrir mão.",q:[
   {q:"O que você não quer mostrar nem falar nas redes?"},
-  {q:"Família, namorado, casa e viagens. O que pode aparecer e o que fica de fora?"},
+  {q:"Família, marido, casa, viagens, cirurgias...enfim, momentos pessoais no geral. O que pode aparecer e o que fica de fora?"},
   {q:"Existe algum tema que você tem receio de abordar?"}]},
  {t:"Você e a",em:"câmera",s:"Sem julgamento. Vou te ajudar em cada etapa.",q:[
-  {q:"De 0 a 10, o quanto você se sente à vontade falando em vídeo? Conta como é para você."},
-  {q:"O que mais trava você na hora de gravar?"},
-  {q:"Você toparia mostrar o seu dia a dia nos Stories?"}]},
+  {q:"De 0 a 10, o quanto você se sente à vontade falando em vídeo, e o que mais trava você na hora de gravar?"}]},
  {t:"Sua",em:"rotina",s:"Para o plano caber na sua vida real.",q:[
-  {q:"Quantas horas por semana você consegue dedicar às redes?"},
-  {q:"Quais dias e horários são melhores para gravar? Lembrando que serão até 2 dias por mês."},
-  {q:"Você já tem fotos ou vídeos profissionais? Onde estão?",ex:"Se quiser, anexe alguns exemplos."}]},
+  {q:"Quantas horas por semana você consegue dedicar às redes? Quais dias e horários são melhores para gravar? Lembrando que pelo menos 2 dias por mês serão necessários :)"},
+  {q:"Você já tem fotos ou vídeos profissionais? Se sim, monte uma pastinha no drive e coloque o link aqui!"}]},
  {t:"Suas",em:"referências",s:"Semelhante, mas nunca idêntico.",q:[
   {q:"Dos perfis que você me enviou, o que você mais gostou em cada um?"},
   {q:"O que você não quer repetir de nenhum deles?"},
@@ -211,6 +260,7 @@ const extOf = m => m && m.includes("mp4") ? "m4a" : m && m.includes("ogg") ? "og
 const $ = (s,r=document)=>r.querySelector(s);
 const el = (h)=>{const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstChild;};
 const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nm = i=>String(i).padStart(2,"0");
 
 let saved={}; try{saved=JSON.parse(localStorage.getItem(STORE)||"{}");}catch(e){}
 const state={}; let rec=null, n=0;
@@ -221,9 +271,9 @@ BLOCKS.forEach((b,bi)=>{
  const sec=el(`<section class="block"><h2>${b.t} <span class="mao">${b.em}</span></h2><p class="bsub">${b.s}</p></section>`);
  b.q.forEach(def=>{
   n++; const id=n, sv=saved[id]||{};
-  state[id]={block:bi,label:def.q,type:def.type||"",text:sv.text||"",picks:sv.picks||[],blob:null,btype:null,url:null,imgs:[],mode:"text"};
+  state[id]={block:bi,label:def.q,type:def.type||"",text:sv.text||"",picks:sv.picks||[],sent:!!sv.sent,blob:null,btype:null,url:null,audioSent:false,imgs:[],mode:"text"};
   const q=el(`<div class="q">
-   <label class="qt" for="t${id}"><span class="n">${String(id).padStart(2,"0")}</span>${esc(def.q)}</label>
+   <label class="qt" for="t${id}"><span class="n">${nm(id)}</span>${esc(def.q)}</label>
    ${def.ex?`<p class="ex">${esc(def.ex)}</p>`:""}
    <div class="pick"></div>
    <span class="lbl">Sua resposta</span>
@@ -232,7 +282,7 @@ BLOCKS.forEach((b,bi)=>{
    <div class="pa" hidden>
      <div class="rec"><button type="button" class="btn rose go">Começar a gravar</button><span class="timer">0:00</span></div>
      <audio controls hidden></audio>
-     <p class="hint">Fale como se estivesse mandando um áudio para uma amiga. Dá para regravar e a gravação para sozinha em 5 minutos.</p>
+     <p class="hint">Fale como se estivesse mandando um áudio para uma amiga. Não precisa ficar organizado, eu transcrevo depois. Dá para regravar e a gravação para sozinha em 5 minutos.</p>
      <div class="err" role="alert"></div>
    </div>
    <div class="att"><span class="lbl">Imagens de exemplo (opcional, até ${MAX_IMG})</span>
@@ -259,47 +309,61 @@ function buildPicker(q,id,type){
  if(type==="colors"){
   box.innerHTML=`<span class="lbl">Paletas prontas</span><div class="pal"></div>
    <span class="lbl">Ou monte a sua</span><div class="sw"></div>
-   <div class="other"><label for="oc${id}">Outra cor</label><input type="color" id="oc${id}" value="#B04A57"><button type="button" class="btn alt addc" style="color:var(--preto)">Adicionar</button></div>
+   <div class="other"><label for="oc${id}">Outra cor</label><input type="color" id="oc${id}" value="#B04A57"><button type="button" class="btn alt sm addc" style="color:var(--preto)">Adicionar</button><button type="button" class="btn alt sm clr" style="color:var(--preto)">Limpar escolha</button></div>
    <div class="chosen" aria-live="polite"></div><div class="cnt"></div>`;
   const sw=$(".sw",box), chosen=$(".chosen",box), cnt=$(".cnt",box);
+  const nameOf=c=>(COLORS.find(x=>x[1].toLowerCase()===c.toLowerCase())||[null])[0]||("Cor "+c.toUpperCase());
   const draw=()=>{
    chosen.innerHTML=s.picks.map(c=>`<span><i style="background:${esc(c)}"></i>${esc(nameOf(c))}</span>`).join("");
    cnt.textContent=`${s.picks.length} de ${MAX_COLORS} cores escolhidas`;
-   sw.querySelectorAll("input").forEach(i=>{i.checked=s.picks.includes(i.value);i.disabled=!i.checked&&s.picks.length>=MAX_COLORS;});
-  };
-  const nameOf=c=>(COLORS.find(x=>x[1].toLowerCase()===c.toLowerCase())||[null])[0]||("Cor "+c.toUpperCase());
-  COLORS.forEach(([nm,hex])=>{
-   const l=el(`<label><input type="checkbox" value="${hex}"><span><i style="background:${hex}"></i><em>${nm}</em></span></label>`);
+   sw.querySelectorAll("input").forEach(i=>{i.checked=s.picks.includes(i.value);i.disabled=!i.checked&&s.picks.length>=MAX_COLORS;});};
+  COLORS.forEach(([name,hex])=>{
+   const l=el(`<label title="${name}"><input type="checkbox" value="${hex}" aria-label="${name}"><span><i style="background:${hex}"></i><em>${name}</em></span></label>`);
    $("input",l).addEventListener("change",e=>{
     if(e.target.checked){ if(s.picks.length<MAX_COLORS) s.picks.push(hex); }
     else s.picks=s.picks.filter(x=>x!==hex);
     draw();save();});
    sw.appendChild(l);});
-  PALETTES.forEach(([nm,cs])=>{
-   const b=el(`<button type="button"><b>${cs.map(c=>`<i style="background:${c}"></i>`).join("")}</b>${nm}</button>`);
+  PALETTES.forEach(([name,cs])=>{
+   const b=el(`<button type="button"><b>${cs.map(c=>`<i style="background:${c}"></i>`).join("")}</b>${name}</button>`);
    b.addEventListener("click",()=>{s.picks=cs.slice();draw();save();});
    $(".pal",box).appendChild(b);});
   $(".addc",box).addEventListener("click",()=>{
    const v=$("input[type=color]",box).value.toUpperCase();
    if(s.picks.length>=MAX_COLORS){cnt.textContent=`Você já escolheu ${MAX_COLORS} cores. Tire uma para trocar.`;return;}
    if(!s.picks.some(c=>c.toLowerCase()===v.toLowerCase())) s.picks.push(v); draw();save();});
-  const clear=el(`<button type="button" class="btn alt" style="color:var(--preto);margin-top:10px">Limpar escolha</button>`);
-  clear.addEventListener("click",()=>{s.picks=[];draw();save();}); box.appendChild(clear);
+  $(".clr",box).addEventListener("click",()=>{s.picks=[];draw();save();});
   draw();
+ } else if(type==="fonts"){
+  box.innerHTML=`<div class="pairs"></div><div class="cnt"></div>`;
+  const wrap=$(".pairs",box), cnt=$(".cnt",box);
+  const draw=()=>{
+   wrap.querySelectorAll("input").forEach(i=>{i.checked=s.picks.includes(i.value);i.disabled=!i.checked&&s.picks.length>=MAX_FONTS;});
+   cnt.textContent=`${s.picks.length} de ${MAX_FONTS} escolhidas`;};
+  PAIRS.forEach(p=>{
+   const [hf,ht,hc,sf,stx,sc,name,approx]=p;
+   const l=el(`<label><input type="checkbox" value="${esc(name)}" aria-label="${esc(name)}"><span><i class="h" style="font-style:normal;font-family:'${hf}',serif;${hc}">${esc(ht)}</i><i class="s" style="font-style:normal;font-family:'${sf}',sans-serif;${sc}">${esc(stx)}</i>${approx?"<small>letra parecida</small>":""}</span></label>`);
+   $("input",l).addEventListener("change",e=>{
+    if(e.target.checked){ if(s.picks.length<MAX_FONTS) s.picks.push(name); }
+    else s.picks=s.picks.filter(x=>x!==name);
+    draw();save();});
+   wrap.appendChild(l);});
+  draw();
+  if("IntersectionObserver" in window){ const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){loadFonts();io.disconnect();}},{rootMargin:"600px"}); io.observe(q);} else loadFonts();
  } else {
-  const items = type==="fonts"?FONTS.map(f=>[f[1],f[2],f[0]]) : type==="style"?STYLES.map(x=>[x[0],x[1]]) : PHOTOS.map(x=>[x[0],x[1]]);
-  const max = type==="fonts"?MAX_FONTS : type==="style"?1 : 2;
-  box.innerHTML=`<div class="opt ${type==="fonts"?"":"two"}"></div><div class="cnt"></div>`;
+  const items = type==="style"?STYLES : PHOTOS;
+  const max = type==="style"?1 : 2;
+  box.innerHTML=`<div class="opt ${type==="photo"?"two":""}"></div><div class="cnt"></div>`;
   const wrap=$(".opt",box), cnt=$(".cnt",box);
   const draw=()=>{
    wrap.querySelectorAll("input").forEach(i=>{i.checked=s.picks.includes(i.value);i.disabled=!i.checked&&s.picks.length>=max&&max>1;});
    cnt.textContent=max>1?`${s.picks.length} de ${max} escolhidas`:"";};
-  items.forEach(([nm,desc,cls])=>{
-   const l=el(`<label><input type="${max>1?"checkbox":"radio"}" name="p${id}" value="${esc(nm)}"><span>${cls?`<i class="spec ${cls}">Pele com ciência</i>`:""}<b>${esc(nm)}</b><small>${esc(desc)}</small></span></label>`);
+  items.forEach(([name,desc,tiles])=>{
+   const l=el(`<label><input type="${max>1?"checkbox":"radio"}" name="p${id}" value="${esc(name)}"><span><b>${esc(name)}</b><small>${esc(desc)}</small>${tiles?`<div class="tiles">${tiles.join("")}</div>`:""}</span></label>`);
    $("input",l).addEventListener("change",e=>{
-    if(max===1) s.picks=[nm];
-    else if(e.target.checked){ if(s.picks.length<max) s.picks.push(nm); }
-    else s.picks=s.picks.filter(x=>x!==nm);
+    if(max===1) s.picks=[name];
+    else if(e.target.checked){ if(s.picks.length<max) s.picks.push(name); }
+    else s.picks=s.picks.filter(x=>x!==name);
     draw();save();});
    wrap.appendChild(l);});
   draw();
@@ -323,8 +387,8 @@ function setupAudio(q,id){
    clearInterval(tick);stream.getTracks().forEach(x=>x.stop());rec=null;
    const blob=new Blob(chunks,{type:mime.split(";")[0]});
    if(state[id].url)URL.revokeObjectURL(state[id].url);
-   Object.assign(state[id],{blob,btype:blob.type,url:URL.createObjectURL(blob)});
-   state[id].sent=false;au.src=state[id].url;au.hidden=false;go.textContent="Regravar";go.classList.remove("on");refresh();};
+   Object.assign(state[id],{blob,btype:blob.type,url:URL.createObjectURL(blob),audioSent:false});
+   au.src=state[id].url;au.hidden=false;go.textContent="Regravar";go.classList.remove("on");refresh();};
   mr.start();t0=Date.now();timer.textContent="0:00";
   tick=setInterval(()=>{const s=(Date.now()-t0)/1000;timer.textContent=fmt(s);if(s>=MAX_REC&&rec)rec.mr.stop();},250);
   go.innerHTML='<span class="dot"></span>Parar gravação';go.classList.add("on");});
@@ -344,15 +408,15 @@ function setupImages(q,id){
  const inp=$(".file input",q),th=$(".thumbs",q),err=$(".ie",q);
  const draw=()=>{th.innerHTML="";state[id].imgs.forEach((im,i)=>{
   const d=el(`<div class="th"><img alt="Imagem ${i+1} anexada"><button type="button" aria-label="Remover imagem ${i+1}">×</button></div>`);
-  $("img",d).src=im.url;$("button",d).addEventListener("click",()=>{URL.revokeObjectURL(im.url);state[id].imgs.splice(i,1);state[id].sent=false;draw();refresh();});
+  $("img",d).src=im.url;$("button",d).addEventListener("click",()=>{URL.revokeObjectURL(im.url);state[id].imgs.splice(i,1);draw();refresh();});
   th.appendChild(d);});};
  inp.addEventListener("change",async()=>{
   err.textContent="";const files=[...inp.files];inp.value="";
   for(const f of files){
    if(state[id].imgs.length>=MAX_IMG){err.textContent=`O limite é ${MAX_IMG} imagens por pergunta.`;break;}
    const b=await shrink(f);if(!b){err.textContent="Uma imagem não pôde ser lida. Tente outra.";continue;}
-   state[id].imgs.push({blob:b,url:URL.createObjectURL(b)});}
-  state[id].sent=false;draw();refresh();});
+   state[id].imgs.push({blob:b,url:URL.createObjectURL(b),sent:false});}
+  draw();refresh();});
 }
 
 const answered=s=>!!(s.text.trim()||s.blob||s.imgs.length||s.picks.length);
@@ -365,56 +429,80 @@ function lineFor(id,s){
  let o=`${id}. ${s.label}\n`;
  if(s.picks.length)o+=`Escolhas feitas, ${s.picks.join(", ")}\n`;
  if(s.text.trim())o+=s.text.trim()+"\n";
- if(s.blob)o+=`(resposta também em áudio, arquivo audio-${String(id).padStart(2,"0")})\n`;
+ if(s.blob)o+=`(resposta também em áudio, arquivo audio-${nm(id)})\n`;
  if(s.imgs.length)o+=`(${s.imgs.length} imagem(ns) anexada(s))\n`;
  if(!answered(s))o+="(sem resposta)\n";
  return o+"\n";}
 const summary=()=>"Briefing da Dra. Bruna Rossi\n\n"+Object.entries(state).map(([id,s])=>lineFor(id,s)).join("").trim();
+function flash(t,cls){const li=el(`<li class="${cls||""}">${esc(t)}</li>`);$("#status").appendChild(li);return li;}
 
 $("#copy").addEventListener("click",async()=>{
- try{await navigator.clipboard.writeText(summary());flash("Texto copiado.");}catch(e){flash("Não consegui copiar automaticamente.");}});
-function flash(t){const li=el(`<li>${esc(t)}</li>`);$("#status").prepend(li);}
+ try{await navigator.clipboard.writeText(summary());flash("Texto copiado.","ok");}catch(e){flash("Não consegui copiar automaticamente.","bad");}});
 
-// Envio por e-mail, em lotes para não passar do limite de anexos
+async function post(fd){
+ const ac=new AbortController();const to=setTimeout(()=>ac.abort(),90000);
+ try{
+  const r=await fetch(ENDPOINT,{method:"POST",body:fd,headers:{"Accept":"application/json"},signal:ac.signal});clearTimeout(to);
+  let j={};try{j=await r.json();}catch(e){}
+  if(r.ok)return {ok:true};
+  const msg=(j.errors&&j.errors.map(e=>e.message).filter(Boolean).join(", "))||j.error||("erro "+r.status);
+  return {ok:false,msg};
+ }catch(e){clearTimeout(to);return {ok:false,msg:e.name==="AbortError"?"o envio demorou demais":"sem conexão"};}
+}
+
+function pendingFiles(){
+ const list=[];
+ Object.entries(state).forEach(([id,s])=>{
+  if(s.blob&&!s.audioSent)list.push({name:`audio-${nm(id)}.${extOf(s.btype)}`,blob:s.blob,id,mark:()=>{s.audioSent=true;}});
+  s.imgs.forEach((im,k)=>{ if(!im.sent)list.push({name:`imagem-${nm(id)}-${k+1}.jpg`,blob:im.blob,id,mark:()=>{im.sent=true;}}); });
+ });
+ return list;
+}
+
 $("#send").addEventListener("click",async()=>{
- if(rec){flash("Termine a gravação em andamento antes de enviar.");return;}
- const btn=$("#send");btn.disabled=true;btn.textContent="Enviando...";const st=$("#status");st.innerHTML="";
- const nm=(i)=>String(i).padStart(2,"0");
- // monta lotes por bloco; divide se passar do limite
- const batches=[];
- BLOCKS.forEach((b,bi)=>{
-  let cur={title:`${b.t} ${b.em}`.replace(/\s+/g," "),ids:[],size:0,files:[]};
-  Object.entries(state).filter(([,s])=>s.block===bi&&answered(s)&&!s.sent).forEach(([id,s])=>{
-   const fs=[];
-   if(s.blob)fs.push([`audio-${nm(id)}.${extOf(s.btype)}`,s.blob]);
-   s.imgs.forEach((im,k)=>fs.push([`imagem-${nm(id)}-${k+1}.jpg`,im.blob]));
-   const sz=fs.reduce((a,f)=>a+f[1].size,0);
-   if(cur.ids.length&&cur.size+sz>MAX_BATCH){batches.push(cur);cur={title:cur.title,ids:[],size:0,files:[]};}
-   cur.ids.push(id);cur.size+=sz;cur.files.push(...fs);});
-  if(cur.ids.length)batches.push(cur);});
- if(!batches.length){flash("Não há respostas novas para enviar.");btn.disabled=false;btn.textContent="Enviar para a Day";return;}
- let okAll=true,k=0;
- for(const b of batches){
-  k++;const fd=new FormData();
-  fd.append("_subject",`Briefing Bruna Rossi, ${b.title}${batches.filter(x=>x.title===b.title).length>1?` (parte ${k})`:""}`);
-  fd.append("_template","box");fd.append("_captcha","false");fd.append("_honey","");
-  b.ids.forEach(id=>{const s=state[id];
-   fd.append(`${nm(id)} ${s.label}`,lineFor(id,s).split("\n").slice(1).join("\n").trim()||"(sem texto)");});
-  b.files.forEach(([name,blob])=>fd.append(name,blob,name));
-  const li=el(`<li>Enviando ${esc(b.title)}...</li>`);st.appendChild(li);
-  let done=false;
-  for(let t=0;t<1&&!done;t++){
-   try{const ac=new AbortController();const to=setTimeout(()=>ac.abort(),60000);
-    const r=await fetch(ENDPOINT,{method:"POST",body:fd,headers:{"Accept":"application/json"},signal:ac.signal});clearTimeout(to);
-    const j=await r.json().catch(()=>({}));
-    if(r.ok&&(j.success===true||j.success==="true")){done=true;}
-    else if(j.message){li.dataset.msg=j.message;}
-   }catch(e){li.dataset.msg=e.name==="AbortError"?"o serviço de envio demorou demais":"sem conexão";}}
-  if(done){b.ids.forEach(id=>{state[id].sent=true;});persist();li.className="ok";li.textContent=`✓ ${b.title} enviado`;}
-  else{okAll=false;li.className="bad";li.textContent=`✗ ${b.title} não foi enviado${li.dataset.msg?` (${li.dataset.msg})`:""}. Toque em enviar de novo.`;}
+ if(rec){flash("Termine a gravação em andamento antes de enviar.","bad");return;}
+ const btn=$("#send");btn.disabled=true;btn.textContent="Enviando...";$("#status").innerHTML="";$("#share").hidden=true;
+ let okAll=true;
+ // 1) respostas em texto e escolhas, tudo em um único envio
+ const tx=Object.entries(state).filter(([,s])=>(s.text.trim()||s.picks.length)&&!s.sent);
+ if(tx.length){
+  const fd=new FormData();
+  fd.append("_subject","Briefing Bruna Rossi, respostas");fd.append("nome","Dra. Bruna Rossi");fd.append("_gotcha","");
+  tx.forEach(([id,s])=>{fd.append(`${nm(id)} ${s.label}`,(s.picks.length?`Escolhas feitas, ${s.picks.join(", ")}\n`:"")+s.text.trim());});
+  const li=flash("Enviando as respostas...");
+  const r=await post(fd);
+  if(r.ok){tx.forEach(([,s])=>{s.sent=true;});persist();li.className="ok";li.textContent=`✓ ${tx.length} respostas enviadas`;}
+  else{okAll=false;li.className="bad";li.textContent=`✗ As respostas não foram enviadas (${r.msg}). Toque em enviar de novo.`;}
  }
+ // 2) áudios e imagens, em grupos de até 10 arquivos
+ const files=pendingFiles();
+ if(files.length){
+  const groups=[];let cur=[],size=0;
+  files.forEach(f=>{ if(cur.length&&(cur.length>=MAX_FILES||size+f.blob.size>MAX_BATCH)){groups.push(cur);cur=[];size=0;} cur.push(f);size+=f.blob.size; });
+  if(cur.length)groups.push(cur);
+  let failed=false;
+  for(let g=0;g<groups.length;g++){
+   const grp=groups[g];const fd=new FormData();
+   fd.append("_subject",`Briefing Bruna Rossi, anexos (parte ${g+1} de ${groups.length})`);fd.append("nome","Dra. Bruna Rossi");fd.append("_gotcha","");
+   fd.append("arquivos desta parte",grp.map(f=>`${f.name} (pergunta ${nm(f.id)})`).join("\n"));
+   grp.forEach(f=>fd.append(f.name,f.blob,f.name));
+   const li=flash(`Enviando anexos, parte ${g+1} de ${groups.length}...`);
+   const r=await post(fd);
+   if(r.ok){grp.forEach(f=>f.mark());li.className="ok";li.textContent=`✓ Anexos, parte ${g+1} de ${groups.length}, enviados`;}
+   else{failed=true;okAll=false;li.className="bad";li.textContent=`✗ Anexos, parte ${g+1}, não foram enviados (${r.msg}).`;}
+  }
+  if(failed){flash("Se os anexos continuarem falhando, use o botão abaixo para mandar os áudios e as imagens pelo WhatsApp da Day.","bad");$("#share").hidden=false;}
+ }
+ if(okAll&&(tx.length||files.length))flash("Tudo certo. A Day já recebeu as suas respostas. Obrigada!","ok");
+ else if(!tx.length&&!files.length)flash("Não há respostas novas para enviar.");
  btn.disabled=false;btn.textContent=okAll?"Enviar de novo se mudar algo":"Tentar enviar de novo";
- if(okAll)flash("Tudo certo. A Day já recebeu as suas respostas. Obrigada!");
+});
+
+$("#share").addEventListener("click",async()=>{
+ const fl=pendingFiles().map(f=>new File([f.blob],f.name,{type:f.blob.type}));
+ const data={title:"Anexos do briefing da Dra. Bruna Rossi",text:"Áudios e imagens do briefing da Dra. Bruna Rossi",files:fl};
+ if(navigator.canShare&&navigator.canShare(data)){try{await navigator.share(data);}catch(e){}}
+ else flash("Este aparelho não consegue compartilhar arquivos. Abra o link no celular.","bad");
 });
 </script>
 </body>
