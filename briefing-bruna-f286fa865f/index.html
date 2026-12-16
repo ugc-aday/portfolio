@@ -133,7 +133,7 @@ footer{text-align:center;padding:22px 0 40px;font-size:12px;color:var(--cinza)}
   <div class="par"><img class="c eu" src="../midia/avatar.jpg" alt=""><b>+</b><img class="c br" src="../midia/bruna.jpg" alt=""></div>
   <p class="rot">Para a Dra. Bruna Rossi</p>
   <h1>Vamos <span>começar</span></h1>
-  <p class="txt">Quanto mais você contar, melhor eu consigo desenhar um perfil com a sua cara. Não existe resposta certa. Em cada pergunta você pode <b>digitar</b> ou <b>falar</b>, e a sua fala vira texto na hora.<span id="imgtxt"> Também dá para anexar até 7 imagens como exemplo.</span></p>
+  <p class="txt">Quanto mais você contar, melhor eu consigo desenhar um perfil com a sua cara. Não existe resposta certa. Em cada pergunta você pode <b>digitar</b> ou <b>falar</b>, e a sua fala vira texto na hora.<span id="imgtxt"> Também dá para anexar até 7 imagens como exemplo.</span> Tudo o que você preenche fica salvo neste aparelho. Se a internet cair ou a página fechar, é só voltar pelo mesmo link.</p>
   <div class="how">
     <div><strong>1</strong>Responda no seu tempo. O que você digitar e escolher fica salvo neste aparelho.</div>
     <div><strong>2</strong>Digite ou toque em Falar. Pode falar solto, depois é só corrigir o texto se precisar.</div>
@@ -162,6 +162,7 @@ const STORE = "briefing-bruna-v3";
 // Endereço do script do Google que salva as imagens na pasta do Drive. Enquanto estiver vazio, o anexo de imagens fica escondido.
 const DRIVE_URL = "https://script.google.com/macros/s/AKfycbyOpFpkcuQhGfsf4urrcksvpMV2vEKuQIAcbeLD45BmTeJrnpyLwy10ceIRIW56GCghkw/exec";
 const DRIVE_TOKEN = "dra.bruna";
+const DRIVE_FOLDER = "https://drive.google.com/drive/folders/196Zcc1kOIFwS-yM20M7n75ScQMFr_vVx";
 const MAX_IMG = 7, MAX_COLORS = 3, MAX_FONTS = 2, MAX_REC = 300;
 
 const COLORS = [["Off-white","#F4EFE6"],["Nude","#E3CDB4"],["Bege areia","#CDB594"],["Marrom café","#6B4A3A"],["Terracota","#B5654A"],["Rosé","#D9A5A0"],["Vinho","#7C2D3C"],["Verde sálvia","#A3B18A"],["Verde oliva","#6B7A4B"],["Azul petróleo","#2F5D62"],["Azul bebê","#BFD6E6"],["Lilás","#C9B6D9"],["Dourado","#C9A24B"],["Grafite","#3A3A3A"],["Preto","#151515"],["Branco","#FFFFFF"]];
@@ -263,6 +264,13 @@ const nm = i=>String(i).padStart(2,"0");
 
 let saved={}; try{saved=JSON.parse(localStorage.getItem(STORE)||"{}");}catch(e){}
 const state={}; let rec=null, n=0;
+const idb=(()=>{let p;
+ const open=()=>p||(p=new Promise((res,rej)=>{try{const r=indexedDB.open(STORE+"-img",1);r.onupgradeneeded=()=>r.result.createObjectStore("i",{keyPath:"key"});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}catch(e){rej(e);}}));
+ const run=(mode,fn)=>open().then(db=>new Promise((res,rej)=>{const t=db.transaction("i",mode);const o=fn(t.objectStore("i"));t.oncomplete=()=>res(o&&o.result);t.onerror=()=>rej(t.error);})).catch(()=>null);
+ return {put:o=>run("readwrite",s=>s.put(o)),del:k=>run("readwrite",s=>s.delete(k)),all:()=>run("readonly",s=>s.getAll())};
+})();
+const saveImg=(id,im)=>idb.put({key:im.key,id:+id,blob:im.blob,sent:!!im.sent,notified:!!im.notified});
+const savedImgs=idb.all();
 const persist=()=>{try{const o={};Object.entries(state).forEach(([k,v])=>{o[k]={text:v.text,picks:v.picks,sent:v.sent};});localStorage.setItem(STORE,JSON.stringify(o));}catch(e){}};
 
 if(!DRIVE_URL){const t=$("#imgtxt");if(t)t.hidden=true;}
@@ -407,14 +415,18 @@ function setupImages(q,id){
  const inp=$(".file input",q),th=$(".thumbs",q),err=$(".ie",q);
  const draw=()=>{th.innerHTML="";state[id].imgs.forEach((im,i)=>{
   const d=el(`<div class="th"><img alt="Imagem ${i+1} anexada"><button type="button" aria-label="Remover imagem ${i+1}">×</button></div>`);
-  $("img",d).src=im.url;$("button",d).addEventListener("click",()=>{URL.revokeObjectURL(im.url);state[id].imgs.splice(i,1);draw();refresh();});
+  $("img",d).src=im.url;$("button",d).addEventListener("click",()=>{URL.revokeObjectURL(im.url);idb.del(im.key);state[id].imgs.splice(i,1);draw();refresh();});
   th.appendChild(d);});};
  inp.addEventListener("change",async()=>{
   err.textContent="";const files=[...inp.files];inp.value="";
   for(const f of files){
    if(state[id].imgs.length>=MAX_IMG){err.textContent=`O limite é ${MAX_IMG} imagens por pergunta.`;break;}
    const b=await shrink(f);if(!b){err.textContent="Uma imagem não pôde ser lida. Tente outra.";continue;}
-   state[id].imgs.push({blob:b,url:URL.createObjectURL(b),sent:false});}
+   const im={key:`${id}-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,blob:b,url:URL.createObjectURL(b),sent:false,notified:false};
+   state[id].imgs.push(im);saveImg(id,im);}
+  draw();refresh();});
+ savedImgs.then(rows=>{(rows||[]).filter(r=>r.id===+id).sort((a,b)=>a.key<b.key?-1:1).forEach(r=>{
+  if(state[id].imgs.length<MAX_IMG)state[id].imgs.push({key:r.key,blob:r.blob,url:URL.createObjectURL(r.blob),sent:!!r.sent,notified:!!r.notified});});
   draw();refresh();});
 }
 
@@ -450,7 +462,7 @@ async function post(fd){
 
 function pendingImages(){
  const list=[];
- Object.entries(state).forEach(([id,s])=>{ s.imgs.forEach((im,k)=>{ if(!im.sent)list.push({name:`pergunta-${nm(id)}-imagem-${k+1}.jpg`,q:parseInt(nm(id),10),blob:im.blob,im}); }); });
+ Object.entries(state).forEach(([id,s])=>{ s.imgs.forEach((im,k)=>{ if(!im.sent)list.push({id,name:`pergunta-${nm(id)}-imagem-${k+1}.jpg`,q:parseInt(nm(id),10),blob:im.blob,im}); }); });
  return list;
 }
 const toB64=blob=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(",")[1]);fr.onerror=rej;fr.readAsDataURL(blob);});
@@ -468,27 +480,39 @@ $("#send").addEventListener("click",async()=>{
  if(rec){flash("Pare a fala em andamento antes de enviar.","bad");return;}
  const btn=$("#send");btn.disabled=true;btn.textContent="Enviando...";$("#status").innerHTML="";
  let okAll=true,sentAny=false;
- // 1) respostas em texto e escolhas, tudo em um único envio
- const tx=Object.entries(state).filter(([,s])=>(s.text.trim()||s.picks.length)&&!s.sent);
- if(tx.length){
-  const fd=new FormData();
-  fd.append("_subject","Briefing Bruna Rossi, respostas");fd.append("nome","Dra. Bruna Rossi");fd.append("_gotcha","");
-  tx.forEach(([id,s])=>{fd.append(`${nm(id)} ${s.label}`,(s.picks.length?`Escolhas feitas, ${s.picks.join(", ")}\n`:"")+s.text.trim());});
-  const li=flash("Enviando as respostas...");
-  const r=await post(fd);
-  if(r.ok){tx.forEach(([,s])=>{s.sent=true;});persist();sentAny=true;li.className="ok";li.textContent=`✓ ${tx.length} respostas enviadas`;}
-  else{okAll=false;li.className="bad";li.textContent=`✗ As respostas não foram enviadas (${r.msg}). Toque em enviar de novo.`;}
- }
- // 2) imagens, uma por vez, direto para a pasta da Day
+ // 1) imagens, uma por vez, direto para a pasta da Day
  const imgs=DRIVE_URL?pendingImages():[];
  if(imgs.length){
   const li=flash(`Enviando imagens, 0 de ${imgs.length}...`);let done=0,bad=0,why="";
   for(const f of imgs){
    const r=await sendImage(f);
-   if(r.ok){f.im.sent=true;done++;sentAny=true;}else{bad++;why=r.msg;}
+   if(r.ok){f.im.sent=true;saveImg(f.id,f.im);done++;sentAny=true;}else{bad++;why=r.msg;}
    li.textContent=`Enviando imagens, ${done+bad} de ${imgs.length}...`;}
   if(bad){okAll=false;li.className="bad";li.textContent=`✗ ${done} de ${imgs.length} imagens enviadas. ${bad} falharam (${why}). Toque em enviar de novo.`;}
   else{li.className="ok";li.textContent=`✓ ${done} imagens enviadas`;}
+ }
+ // 2) respostas em texto e escolhas, em um único e-mail, avisando onde estão os anexos
+ const att={}; // id -> imagens enviadas ainda não avisadas
+ Object.entries(state).forEach(([id,s])=>{const k=s.imgs.filter(im=>im.sent&&!im.notified);if(k.length)att[id]=k;});
+ const txIds=Object.entries(state).filter(([,s])=>(s.text.trim()||s.picks.length)&&!s.sent).map(([id])=>id);
+ const ids=[...new Set([...txIds,...Object.keys(att)])].sort((x,y)=>x-y);
+ if(ids.length){
+  const fd=new FormData();
+  const nAtt=Object.values(att).reduce((t,k)=>t+k.length,0);
+  fd.append("_subject","Briefing Bruna Rossi, respostas"+(nAtt?` (com ${nAtt} anexo${nAtt>1?"s":""} na pasta do Drive)`:""));
+  fd.append("nome","Dra. Bruna Rossi");fd.append("_gotcha","");
+  if(nAtt){
+   fd.append("📎 ANEXOS NA PASTA DO DRIVE",Object.entries(att).map(([id,k])=>`Pergunta ${nm(id)}, ${k.length} ${k.length>1?"imagens":"imagem"}, na subpasta ${nm(id)}`).join("\n")+`\nPasta: ${DRIVE_FOLDER}`);
+  }
+  ids.forEach(id=>{const s=state[id];
+   let v=((s.picks.length&&!s.sent)?`Escolhas feitas, ${s.picks.join(", ")}\n`:"")+(!s.sent?s.text.trim():"");
+   if(att[id])v+=(v?"\n":"")+`📎 ${att[id].length} ${att[id].length>1?"imagens anexadas":"imagem anexada"} na pasta ${nm(id)} do Drive`;
+   fd.append(`${nm(id)} ${s.label}`,v||"(sem texto)");});
+  const li=flash("Enviando as respostas...");
+  const r=await post(fd);
+  if(r.ok){txIds.forEach(id=>{state[id].sent=true;});Object.values(att).forEach(k=>k.forEach(im=>{im.notified=true;}));
+   Object.entries(att).forEach(([id,k])=>k.forEach(im=>saveImg(id,im)));persist();sentAny=true;li.className="ok";li.textContent=`✓ ${txIds.length} respostas enviadas`+(nAtt?` e aviso de ${nAtt} anexo${nAtt>1?"s":""}`:"");}
+  else{okAll=false;li.className="bad";li.textContent=`✗ As respostas não foram enviadas (${r.msg}). Suas respostas continuam salvas, toque em enviar de novo.`;}
  }
  if(okAll&&sentAny)flash("Tudo certo. A Day já recebeu as suas respostas. Obrigada!","ok");
  else if(okAll)flash("Não há respostas novas para enviar.");
