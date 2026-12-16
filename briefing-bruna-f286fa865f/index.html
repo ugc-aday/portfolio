@@ -403,14 +403,15 @@ $("#send").addEventListener("click",async()=>{
   b.files.forEach(([name,blob])=>fd.append(name,blob,name));
   const li=el(`<li>Enviando ${esc(b.title)}...</li>`);st.appendChild(li);
   let done=false;
-  for(let t=0;t<2&&!done;t++){
-   try{const r=await fetch(ENDPOINT,{method:"POST",body:fd,headers:{"Accept":"application/json"}});
+  for(let t=0;t<1&&!done;t++){
+   try{const ac=new AbortController();const to=setTimeout(()=>ac.abort(),60000);
+    const r=await fetch(ENDPOINT,{method:"POST",body:fd,headers:{"Accept":"application/json"},signal:ac.signal});clearTimeout(to);
     const j=await r.json().catch(()=>({}));
     if(r.ok&&(j.success===true||j.success==="true")){done=true;}
     else if(j.message){li.dataset.msg=j.message;}
-   }catch(e){li.dataset.msg="sem conexão";}}
+   }catch(e){li.dataset.msg=e.name==="AbortError"?"o serviço de envio demorou demais":"sem conexão";}}
   if(done){b.ids.forEach(id=>{state[id].sent=true;});persist();li.className="ok";li.textContent=`✓ ${b.title} enviado`;}
-  else{okAll=false;li.className="bad";li.textContent=`✗ ${b.title} não foi enviado. Toque em enviar de novo.`;}
+  else{okAll=false;li.className="bad";li.textContent=`✗ ${b.title} não foi enviado${li.dataset.msg?` (${li.dataset.msg})`:""}. Toque em enviar de novo.`;}
  }
  btn.disabled=false;btn.textContent=okAll?"Enviar de novo se mudar algo":"Tentar enviar de novo";
  if(okAll)flash("Tudo certo. A Day já recebeu as suas respostas. Obrigada!");
