@@ -505,9 +505,9 @@ $("#send").addEventListener("click",async()=>{
    fd.append("📎 ANEXOS NA PASTA DO DRIVE",Object.entries(att).map(([id,k])=>`Pergunta ${nm(id)}, ${k.length} ${k.length>1?"imagens":"imagem"}, na subpasta ${nm(id)}`).join("\n")+`\nPasta: ${DRIVE_FOLDER}`);
   }
   ids.forEach(id=>{const s=state[id];
-   let v=((s.picks.length&&!s.sent)?`Escolhas feitas, ${s.picks.join(", ")}\n`:"")+(!s.sent?s.text.trim():"");
+   let v=(s.picks.length?`Escolhas feitas, ${s.picks.join(", ")}\n`:"")+s.text.trim();
    if(att[id])v+=(v?"\n":"")+`📎 ${att[id].length} ${att[id].length>1?"imagens anexadas":"imagem anexada"} na pasta ${nm(id)} do Drive`;
-   fd.append(`${nm(id)} ${s.label}`,v||"(sem texto)");});
+   fd.append(`${nm(id)} ${s.label}`,v||"(sem texto, só imagens)");});
   const li=flash("Enviando as respostas...");
   const r=await post(fd);
   if(r.ok){txIds.forEach(id=>{state[id].sent=true;});Object.values(att).forEach(k=>k.forEach(im=>{im.notified=true;}));
