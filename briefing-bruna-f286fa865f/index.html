@@ -133,10 +133,10 @@ footer{text-align:center;padding:22px 0 40px;font-size:12px;color:var(--cinza)}
   <div class="par"><img class="c eu" src="../midia/avatar.jpg" alt=""><b>+</b><img class="c br" src="../midia/bruna.jpg" alt=""></div>
   <p class="rot">Para a Dra. Bruna Rossi</p>
   <h1>Vamos <span>começar</span></h1>
-  <p class="txt">Quanto mais você contar, melhor eu consigo desenhar um perfil com a sua cara. Não existe resposta certa. Em cada pergunta você pode <b>digitar</b> ou <b>gravar um áudio</b> e ainda anexar até 7 imagens como exemplo.</p>
+  <p class="txt">Quanto mais você contar, melhor eu consigo desenhar um perfil com a sua cara. Não existe resposta certa. Em cada pergunta você pode <b>digitar</b> ou <b>falar</b>, e a sua fala vira texto na hora.<span id="imgtxt"> Também dá para anexar até 7 imagens como exemplo.</span></p>
   <div class="how">
     <div><strong>1</strong>Responda no seu tempo. O que você digitar e escolher fica salvo neste aparelho.</div>
-    <div><strong>2</strong>Use Digitar ou Gravar. O áudio pode ser bem solto, eu transcrevo depois.</div>
+    <div><strong>2</strong>Digite ou toque em Falar. Pode falar solto, depois é só corrigir o texto se precisar.</div>
     <div><strong>3</strong>No fim, toque em enviar. As respostas chegam direto para a Day.</div>
   </div>
   <div class="progress" role="status" aria-live="polite"><div class="bar"><i id="fill"></i></div><div class="pinfo"><span id="ptxt">0 respondidas</span><span>Uns 20 a 30 minutos</span></div></div>
@@ -150,7 +150,6 @@ footer{text-align:center;padding:22px 0 40px;font-size:12px;color:var(--cinza)}
   <div class="actions">
     <button class="btn" id="send" type="button">Enviar para a Day</button>
     <button class="btn alt" id="copy" type="button">Copiar respostas em texto</button>
-    <button class="btn alt" id="share" type="button" hidden>Enviar anexos pelo WhatsApp</button>
   </div>
   <ul class="status" id="status" aria-live="polite"></ul>
 </section>
@@ -160,7 +159,10 @@ footer{text-align:center;padding:22px 0 40px;font-size:12px;color:var(--cinza)}
 <script>
 const ENDPOINT = "https://formspree.io/f/xoewlpkp";
 const STORE = "briefing-bruna-v3";
-const MAX_IMG = 7, MAX_COLORS = 3, MAX_FONTS = 2, MAX_FILES = 10, MAX_BATCH = 8*1024*1024, MAX_REC = 300;
+// Endereço do script do Google que salva as imagens na pasta do Drive. Enquanto estiver vazio, o anexo de imagens fica escondido.
+const DRIVE_URL = "";
+const DRIVE_TOKEN = "";
+const MAX_IMG = 7, MAX_COLORS = 3, MAX_FONTS = 2, MAX_REC = 300;
 
 const COLORS = [["Off-white","#F4EFE6"],["Nude","#E3CDB4"],["Bege areia","#CDB594"],["Marrom café","#6B4A3A"],["Terracota","#B5654A"],["Rosé","#D9A5A0"],["Vinho","#7C2D3C"],["Verde sálvia","#A3B18A"],["Verde oliva","#6B7A4B"],["Azul petróleo","#2F5D62"],["Azul bebê","#BFD6E6"],["Lilás","#C9B6D9"],["Dourado","#C9A24B"],["Grafite","#3A3A3A"],["Preto","#151515"],["Branco","#FFFFFF"]];
 const PALETTES = [["Clean nude",["#F4EFE6","#E3CDB4","#6B4A3A"]],["Natural sálvia",["#F4EFE6","#A3B18A","#3A3A3A"]],["Elegante vinho",["#F4EFE6","#D9A5A0","#7C2D3C"]],["Fresca petróleo",["#FFFFFF","#BFD6E6","#2F5D62"]]];
@@ -254,9 +256,6 @@ const BLOCKS = [
   {q:"Tem alguma coisa que eu não perguntei e que você quer me contar?"}]}
 ];
 
-const MIMES = ["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"];
-const mime = (window.MediaRecorder && MediaRecorder.isTypeSupported) ? MIMES.find(m=>MediaRecorder.isTypeSupported(m)) : null;
-const extOf = m => m && m.includes("mp4") ? "m4a" : m && m.includes("ogg") ? "ogg" : "webm";
 const $ = (s,r=document)=>r.querySelector(s);
 const el = (h)=>{const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstChild;};
 const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -266,37 +265,31 @@ let saved={}; try{saved=JSON.parse(localStorage.getItem(STORE)||"{}");}catch(e){
 const state={}; let rec=null, n=0;
 const persist=()=>{try{const o={};Object.entries(state).forEach(([k,v])=>{o[k]={text:v.text,picks:v.picks,sent:v.sent};});localStorage.setItem(STORE,JSON.stringify(o));}catch(e){}};
 
+if(!DRIVE_URL){const t=$("#imgtxt");if(t)t.hidden=true;}
 const form=$("#form");
 BLOCKS.forEach((b,bi)=>{
  const sec=el(`<section class="block"><h2>${b.t} <span class="mao">${b.em}</span></h2><p class="bsub">${b.s}</p></section>`);
  b.q.forEach(def=>{
   n++; const id=n, sv=saved[id]||{};
-  state[id]={block:bi,label:def.q,type:def.type||"",text:sv.text||"",picks:sv.picks||[],sent:!!sv.sent,blob:null,btype:null,url:null,audioSent:false,imgs:[],mode:"text"};
+  state[id]={block:bi,label:def.q,type:def.type||"",text:sv.text||"",picks:sv.picks||[],sent:!!sv.sent,imgs:[]};
   const q=el(`<div class="q">
    <label class="qt" for="t${id}"><span class="n">${nm(id)}</span>${esc(def.q)}</label>
    ${def.ex?`<p class="ex">${esc(def.ex)}</p>`:""}
    <div class="pick"></div>
    <span class="lbl">Sua resposta</span>
-   <div class="tabs" role="group" aria-label="Forma de responder"><button type="button" data-m="text" aria-pressed="true">Digitar</button><button type="button" data-m="audio" aria-pressed="false">Gravar</button></div>
-   <div class="pt"><textarea id="t${id}" placeholder="Escreva aqui do seu jeito"></textarea></div>
-   <div class="pa" hidden>
-     <div class="rec"><button type="button" class="btn rose go">Começar a gravar</button><span class="timer">0:00</span></div>
-     <audio controls hidden></audio>
-     <p class="hint">Fale como se estivesse mandando um áudio para uma amiga. Não precisa ficar organizado, eu transcrevo depois. Dá para regravar e a gravação para sozinha em 5 minutos.</p>
-     <div class="err" role="alert"></div>
-   </div>
+   <div class="rec"><button type="button" class="btn rose go">🎙 Falar em vez de digitar</button><span class="timer" hidden>0:00</span></div>
+   <textarea id="t${id}" placeholder="Escreva aqui do seu jeito, ou toque em Falar"></textarea>
+   <p class="hint" hidden>Pode falar do seu jeito. Quando parar, a fala já aparece escrita aqui em cima e você pode corrigir.</p>
+   <div class="err me" role="alert"></div>
    <div class="att"><span class="lbl">Imagens de exemplo (opcional, até ${MAX_IMG})</span>
      <label class="file"><input type="file" accept="image/*" multiple><span>＋ Anexar imagens</span></label>
      <div class="thumbs"></div><div class="err ie" role="alert"></div></div>
   </div>`);
   const ta=$("textarea",q); ta.value=state[id].text;
   ta.addEventListener("input",()=>{state[id].text=ta.value;state[id].sent=false;persist();refresh();});
-  q.querySelectorAll(".tabs button").forEach(btn=>btn.addEventListener("click",()=>{
-   const m=btn.dataset.m;state[id].mode=m;
-   q.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===btn));
-   $(".pt",q).hidden=m!=="text";$(".pa",q).hidden=m!=="audio";}));
   buildPicker(q,id,def.type);
-  setupAudio(q,id); setupImages(q,id);
+  setupDictation(q,id); setupImages(q,id);
+  if(!DRIVE_URL) $(".att",q).hidden=true;
   sec.appendChild(q);
  });
  form.appendChild(sec);
@@ -370,28 +363,34 @@ function buildPicker(q,id,type){
  }
 }
 
-function setupAudio(q,id){
- const go=$(".go",q),timer=$(".timer",q),au=$("audio",q),err=$(".pa .err",q);
- if(!mime||!navigator.mediaDevices){go.disabled=true;err.textContent="Este navegador não grava áudio. Use Digitar ou abra o link no Chrome ou no Safari.";return;}
- let t0=0,tick=null,chunks=[],stream=null;
+function setupDictation(q,id){
+ const go=$(".go",q),timer=$(".timer",q),hint=$(".hint",q),err=$(".me",q),ta=$("textarea",q);
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){go.hidden=true;err.style.color="var(--cinza)";err.style.fontWeight="500";err.textContent="Dica, no celular toque no microfone do teclado para falar em vez de digitar.";return;}
+ let r=null,want=false,base="",t0=0,tick=null;
  const fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
- go.addEventListener("click",async()=>{
+ const put=txt=>{ta.value=(base&&txt?base+" ":base)+txt;state[id].text=ta.value;state[id].sent=false;persist();refresh();};
+ function make(){
+  r=new SR();r.lang="pt-BR";r.continuous=true;r.interimResults=true;
+  r.onresult=e=>{let t="";for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;put(t.trim());};
+  r.onerror=e=>{
+   if(e.error==="not-allowed"||e.error==="service-not-allowed"){want=false;err.textContent="Não consegui acessar o microfone. Permita o microfone no navegador ou digite a resposta.";}
+   else if(e.error==="network"){want=false;err.textContent="A transcrição precisa de internet. Tente de novo ou digite.";}
+   else if(e.error==="audio-capture"){want=false;err.textContent="Não encontrei um microfone neste aparelho.";}};
+  r.onend=()=>{ if(want&&rec&&rec.id===id){ base=ta.value.trim(); try{make();r.start();}catch(e){stop();} } else stop(); };
+ }
+ function stop(){
+  want=false;clearInterval(tick);if(rec&&rec.id===id)rec=null;
+  try{r&&r.stop();}catch(e){}
+  go.textContent="🎙 Falar em vez de digitar";go.classList.remove("on");timer.hidden=true;hint.hidden=true;}
+ go.addEventListener("click",()=>{
   err.textContent="";
-  if(rec&&rec.id===id){rec.mr.stop();return;}
-  if(rec){err.textContent="Termine a outra gravação primeiro.";return;}
-  try{stream=await navigator.mediaDevices.getUserMedia({audio:true});}
-  catch(e){err.textContent="Não consegui acessar o microfone. Permita o microfone nas configurações do navegador ou use Digitar.";return;}
-  chunks=[];const mr=new MediaRecorder(stream,{mimeType:mime,audioBitsPerSecond:32000});rec={id,mr};
-  mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
-  mr.onstop=()=>{
-   clearInterval(tick);stream.getTracks().forEach(x=>x.stop());rec=null;
-   const blob=new Blob(chunks,{type:mime.split(";")[0]});
-   if(state[id].url)URL.revokeObjectURL(state[id].url);
-   Object.assign(state[id],{blob,btype:blob.type,url:URL.createObjectURL(blob),audioSent:false});
-   au.src=state[id].url;au.hidden=false;go.textContent="Regravar";go.classList.remove("on");refresh();};
-  mr.start();t0=Date.now();timer.textContent="0:00";
-  tick=setInterval(()=>{const s=(Date.now()-t0)/1000;timer.textContent=fmt(s);if(s>=MAX_REC&&rec)rec.mr.stop();},250);
-  go.innerHTML='<span class="dot"></span>Parar gravação';go.classList.add("on");});
+  if(rec&&rec.id===id){stop();return;}
+  if(rec){err.textContent="Termine a outra fala primeiro, tocando em Parar.";return;}
+  base=ta.value.trim();want=true;rec={id};make();
+  try{r.start();}catch(e){err.textContent="Não consegui começar a ouvir. Tente de novo.";want=false;rec=null;return;}
+  go.innerHTML='<span class="dot"></span>Parar de falar';go.classList.add("on");hint.hidden=false;timer.hidden=false;timer.textContent="0:00";t0=Date.now();
+  tick=setInterval(()=>{const sec=(Date.now()-t0)/1000;timer.textContent=fmt(sec);if(sec>=MAX_REC)stop();},500);});
 }
 
 async function shrink(file){
@@ -419,7 +418,7 @@ function setupImages(q,id){
   draw();refresh();});
 }
 
-const answered=s=>!!(s.text.trim()||s.blob||s.imgs.length||s.picks.length);
+const answered=s=>!!(s.text.trim()||s.imgs.length||s.picks.length);
 function refresh(){
  const tot=n,done=Object.values(state).filter(answered).length;
  $("#fill").style.width=(done/tot*100)+"%";$("#ptxt").textContent=`${done} de ${tot} respondidas`;}
@@ -429,7 +428,6 @@ function lineFor(id,s){
  let o=`${id}. ${s.label}\n`;
  if(s.picks.length)o+=`Escolhas feitas, ${s.picks.join(", ")}\n`;
  if(s.text.trim())o+=s.text.trim()+"\n";
- if(s.blob)o+=`(resposta também em áudio, arquivo audio-${nm(id)})\n`;
  if(s.imgs.length)o+=`(${s.imgs.length} imagem(ns) anexada(s))\n`;
  if(!answered(s))o+="(sem resposta)\n";
  return o+"\n";}
@@ -450,19 +448,26 @@ async function post(fd){
  }catch(e){clearTimeout(to);return {ok:false,msg:e.name==="AbortError"?"o envio demorou demais":"sem conexão"};}
 }
 
-function pendingFiles(){
+function pendingImages(){
  const list=[];
- Object.entries(state).forEach(([id,s])=>{
-  if(s.blob&&!s.audioSent)list.push({name:`audio-${nm(id)}.${extOf(s.btype)}`,blob:s.blob,id,mark:()=>{s.audioSent=true;}});
-  s.imgs.forEach((im,k)=>{ if(!im.sent)list.push({name:`imagem-${nm(id)}-${k+1}.jpg`,blob:im.blob,id,mark:()=>{im.sent=true;}}); });
- });
+ Object.entries(state).forEach(([id,s])=>{ s.imgs.forEach((im,k)=>{ if(!im.sent)list.push({name:`pergunta-${nm(id)}-imagem-${k+1}.jpg`,blob:im.blob,im}); }); });
  return list;
+}
+const toB64=blob=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(",")[1]);fr.onerror=rej;fr.readAsDataURL(blob);});
+async function sendImage(f){
+ const ac=new AbortController();const to=setTimeout(()=>ac.abort(),60000);
+ try{
+  const body=JSON.stringify({token:DRIVE_TOKEN,name:f.name,mime:f.blob.type||"image/jpeg",data:await toB64(f.blob)});
+  const r=await fetch(DRIVE_URL,{method:"POST",body,signal:ac.signal});clearTimeout(to);
+  const j=await r.json().catch(()=>({}));
+  return j.ok?{ok:true}:{ok:false,msg:j.error||"erro"};
+ }catch(e){clearTimeout(to);return {ok:false,msg:e.name==="AbortError"?"o envio demorou demais":"sem conexão"};}
 }
 
 $("#send").addEventListener("click",async()=>{
- if(rec){flash("Termine a gravação em andamento antes de enviar.","bad");return;}
- const btn=$("#send");btn.disabled=true;btn.textContent="Enviando...";$("#status").innerHTML="";$("#share").hidden=true;
- let okAll=true;
+ if(rec){flash("Pare a fala em andamento antes de enviar.","bad");return;}
+ const btn=$("#send");btn.disabled=true;btn.textContent="Enviando...";$("#status").innerHTML="";
+ let okAll=true,sentAny=false;
  // 1) respostas em texto e escolhas, tudo em um único envio
  const tx=Object.entries(state).filter(([,s])=>(s.text.trim()||s.picks.length)&&!s.sent);
  if(tx.length){
@@ -471,38 +476,23 @@ $("#send").addEventListener("click",async()=>{
   tx.forEach(([id,s])=>{fd.append(`${nm(id)} ${s.label}`,(s.picks.length?`Escolhas feitas, ${s.picks.join(", ")}\n`:"")+s.text.trim());});
   const li=flash("Enviando as respostas...");
   const r=await post(fd);
-  if(r.ok){tx.forEach(([,s])=>{s.sent=true;});persist();li.className="ok";li.textContent=`✓ ${tx.length} respostas enviadas`;}
+  if(r.ok){tx.forEach(([,s])=>{s.sent=true;});persist();sentAny=true;li.className="ok";li.textContent=`✓ ${tx.length} respostas enviadas`;}
   else{okAll=false;li.className="bad";li.textContent=`✗ As respostas não foram enviadas (${r.msg}). Toque em enviar de novo.`;}
  }
- // 2) áudios e imagens, em grupos de até 10 arquivos
- const files=pendingFiles();
- if(files.length){
-  const groups=[];let cur=[],size=0;
-  files.forEach(f=>{ if(cur.length&&(cur.length>=MAX_FILES||size+f.blob.size>MAX_BATCH)){groups.push(cur);cur=[];size=0;} cur.push(f);size+=f.blob.size; });
-  if(cur.length)groups.push(cur);
-  let failed=false;
-  for(let g=0;g<groups.length;g++){
-   const grp=groups[g];const fd=new FormData();
-   fd.append("_subject",`Briefing Bruna Rossi, anexos (parte ${g+1} de ${groups.length})`);fd.append("nome","Dra. Bruna Rossi");fd.append("_gotcha","");
-   fd.append("arquivos desta parte",grp.map(f=>`${f.name} (pergunta ${nm(f.id)})`).join("\n"));
-   grp.forEach(f=>fd.append(f.name,f.blob,f.name));
-   const li=flash(`Enviando anexos, parte ${g+1} de ${groups.length}...`);
-   const r=await post(fd);
-   if(r.ok){grp.forEach(f=>f.mark());li.className="ok";li.textContent=`✓ Anexos, parte ${g+1} de ${groups.length}, enviados`;}
-   else{failed=true;okAll=false;li.className="bad";li.textContent=`✗ Anexos, parte ${g+1}, não foram enviados (${r.msg}).`;}
-  }
-  if(failed){flash("Se os anexos continuarem falhando, use o botão abaixo para mandar os áudios e as imagens pelo WhatsApp da Day.","bad");$("#share").hidden=false;}
+ // 2) imagens, uma por vez, direto para a pasta da Day
+ const imgs=DRIVE_URL?pendingImages():[];
+ if(imgs.length){
+  const li=flash(`Enviando imagens, 0 de ${imgs.length}...`);let done=0,bad=0,why="";
+  for(const f of imgs){
+   const r=await sendImage(f);
+   if(r.ok){f.im.sent=true;done++;sentAny=true;}else{bad++;why=r.msg;}
+   li.textContent=`Enviando imagens, ${done+bad} de ${imgs.length}...`;}
+  if(bad){okAll=false;li.className="bad";li.textContent=`✗ ${done} de ${imgs.length} imagens enviadas. ${bad} falharam (${why}). Toque em enviar de novo.`;}
+  else{li.className="ok";li.textContent=`✓ ${done} imagens enviadas`;}
  }
- if(okAll&&(tx.length||files.length))flash("Tudo certo. A Day já recebeu as suas respostas. Obrigada!","ok");
- else if(!tx.length&&!files.length)flash("Não há respostas novas para enviar.");
+ if(okAll&&sentAny)flash("Tudo certo. A Day já recebeu as suas respostas. Obrigada!","ok");
+ else if(okAll)flash("Não há respostas novas para enviar.");
  btn.disabled=false;btn.textContent=okAll?"Enviar de novo se mudar algo":"Tentar enviar de novo";
-});
-
-$("#share").addEventListener("click",async()=>{
- const fl=pendingFiles().map(f=>new File([f.blob],f.name,{type:f.blob.type}));
- const data={title:"Anexos do briefing da Dra. Bruna Rossi",text:"Áudios e imagens do briefing da Dra. Bruna Rossi",files:fl};
- if(navigator.canShare&&navigator.canShare(data)){try{await navigator.share(data);}catch(e){}}
- else flash("Este aparelho não consegue compartilhar arquivos. Abra o link no celular.","bad");
 });
 </script>
 </body>
